@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.torrentbd.net/themes/material/material-icons/css/material-icons.css">
+    <link rel="stylesheet" href="https://www.torrentbd.net/themes/material/google-fonts/css/fonts-1004.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="https://www.torrentbd.net/themes/material/materialize.min-1002.css" media="screen,projection"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.torrentbd.net/themes/material/static/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.torrentbd.net/themes/material/static/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://www.torrentbd.net/themes/material/static/favicon/favicon-16x16.png">
+    <link rel="manifest" href="https://www.torrentbd.net/themes/material/static/favicon/site.webmanifest">
+            <link type="text/css" rel="stylesheet" href="https://www.torrentbd.net/themes/material/morph-dark-1000.css?v=1.003" media="screen,projection"/>
+            <script type="text/javascript" src="https://www.torrentbd.net/themes/material/jquery-3.5.1.min.js"></script>
+    <script type="text/javascript" src="https://www.torrentbd.net/themes/material/materialize.min.js"></script>
+    <link rel="stylesheet" href="https://www.torrentbd.net/themes/material/magnific-popup/magnific-popup.css">
+    <script src="https://www.torrentbd.net/themes/material/magnific-popup/jquery.magnific-popup.min.js"></script>
+    <link type="text/css" rel="stylesheet" href="https://www.torrentbd.net/themes/material/morph-1050.css?v=1.023" media="screen,projection"/>
+    <link type="text/css" rel="stylesheet" href="https://www.torrentbd.net/themes/material/morph-immutable-1001.css"  media="screen,projection"/>
+    <title>Home - TorrentBD</title>
+</head>
+
+<body class="dark-scheme">
+<script>
+    //const siteUrl = location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') + "/";
+    const siteUrl = "https://www.torrentbd.net" + "/";
+    let ajaxSuffix = "";
+</script>
+<header>
+        <!-- FL Tokens Modal Structure -->
+    <div id="fl-tokens-modal" class="modal">
+        <div class="modal-content">
+            <div class="row">
+                <div style="float: none;margin: 0 auto;" class="col s12">
+                    <form method="post" action="ajscripts.php" class="confirm-ext">
+                        <input type="hidden" name="task" value="initiateFLWithToken">
+                        <input type="hidden" name="redirect_to" value="/">
+                        <input type="hidden" class="confirm-text" value="Your are activating global freeleech for your account. <br><br><b>Note:</b> <br>- You should <span class='tx-sp tx-bold'>wait for a minute</span> after freeleech activation. Then you can start downloading.">
+                        <div class="row">
+                            <div class="input-field col s12 center-align">
+                                You currently have <b>8</b> Freeleech tokens. <br><br><br>
+                                <button class="btn topsl-btn">Initiate Freeleech for 24 Hours</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+        <style>
+        .dvv { display: inline-block; min-width: 11em; margin-top: 2px; }
+        center .dvv { min-width: initial; margin-right: 5px; }
+        .dvv::after { content: " : "; float: right; margin-right: .5em; color: #4dd0e1; }
+        center .dvv::after { margin-right: 0; margin-left: 1px; }
+        body.light-scheme .dvv::after { color: #00838f; }
+        .sh6 { margin-top: 1.4em; font-size: 1.05em; background: #153947; border: 1px solid #15648a; padding: 2px 7px; color: #a1d1e3; display: inline-block; border-radius: 2px; /*font-weight: bold; text-decoration: underline;*/ }
+        body.light-scheme .sh6 { background: #d1e2e6; border: 1px solid #85b1bc; color: #21363b; }
+        .bbcc-thscr { display: flex; }
+        .bbcc-thscr img { padding: 3px; }
+
+        input.no-spinner::-webkit-outer-spin-button, input.no-spinner::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number].no-spinner { -moz-appearance: textfield; }
+
+        .indicator-dot {
+            border: 1px solid var(--border-color);
+            /*box-shadow: 0 0 1px 0px #37474f inset, 0 0 1px 0px #37474f;*/
+            height: 18px;
+            width: 18px;
+            //background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .light-red { background: #de5654; }
+    </style>
+
+    <div class="cnav">
+        <span data-activates="mobile-demo" class="button-collapse nav-trigger hide-on-large-only"><i class="material-icons">menu</i></span>
+<!--        <a id="mobile-menu-trigger" href="#" class="nav-trigger hide-on-large-only"><i class="material-icons">menu</i></a>-->
+        <span id="left-block-trigger" class="nav-trigger hide-on-large-only"><i class="material-icons">swap_horiz</i></span>
+        <div id="logo">
+            <a href="https://www.torrentbd.net" class="hide-on-med-and-down">
+                <img id="logo-img" src="https://www.torrentbd.net/images/logo-280.png" alt="TorrentBD" />
+            </a>
+            <a href="https://www.torrentbd.net" class="hide-on-large-only">
+                <img id="logo-img-sm" src="https://www.torrentbd.net/images/logo-124-sm.png" alt="TorrentBD" />
+            </a>
+        </div>
+        <div id="cnav-menu-container" class="cnav-menu-container hide-on-med-and-down">
+                                <div class="cnav-menu-item expandable">
+                                                    <a href="movies.php">Movie</a>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="movies.php?module=trending">Trending Now</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="movies.php?module=new">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>New Movies</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/new-label-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                                        <div class="cnav-menu-item"><a href="movies.php?module=filter&sort=gbb">Top Rated</a></div>
+                                                                        <div class="cnav-menu-item"><a href="movies.php">All Movies</a></div>
+                                                                        <div class="cnav-menu-item"><a href="watchlists.php?type=movie">Movie Watchlists</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="index.php?initK&type=movies">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>Search Movies</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/search-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <a href="tv.php">TV</a>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="tv.php?module=trending">Trending Now</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="tv.php?module=new">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>New Series</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/new-label-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                                        <div class="cnav-menu-item"><a href="tv.php">All Series</a></div>
+                                                                        <div class="cnav-menu-item"><a href="watchlists.php?type=series">Series Watchlists</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="index.php?initK&type=tv">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>Search Series</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/search-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <a href="index.php?initK&all">Torrent</a>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item">
+                                        <a href="torrents-upload.php">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>Upload New</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/add-new-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                                        <div class="cnav-menu-item"><a href="torrents-today.php">Today's Torrents</a></div>
+                                                                        <div class="cnav-menu-item"><a href="bookmarks.php">Bookmarked Torrents</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=Movies">Movies</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=TV">TV</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=Games">Games</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=Anime">Anime</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=Music">Music</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=Tutorials">Tutorials</a></div>
+                                                                        <div class="cnav-menu-item"><a href="index.php?initK&cat=E%2Dbooks">e-Books</a></div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <a href="forums.php">Forum</a>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="forums.php?init=create-forum-topic">Create new Topic</a></div>
+                                                                        <div class="cnav-menu-item"><a href="forums.php?action=view_latest_topics">Latest Topics</a></div>
+                                                                        <div class="cnav-menu-item"><a href="bookmarks.php#forums">Bookmarked Topics</a></div>
+                                                                        <div class="cnav-menu-item"><a href="forums.php?action=userposts">My Posts</a></div>
+                                                                        <div class="cnav-menu-item"><a href="forums.php?action=usertopics">My Topics</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="index.php?initK&type=forums">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>Search Forums</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/search-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <a href="requests.php">Request</a>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="requests.php?init=create-request">Request for a Torrent</a></div>
+                                                                        <div class="cnav-menu-item"><a href="requests.php">All Requests</a></div>
+                                                                        <div class="cnav-menu-item"><a href="requests.php?user_id=1000001">My Requests</a></div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <span>User</span>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="mailbox.php?inbox">Mailbox</a></div>
+                                                                        <div class="cnav-menu-item"><a href="account-settings.php">Account Settings</a></div>
+                                                                        <div class="cnav-menu-item"><a href="account-details.php">My Profile</a></div>
+                                                                        <div class="cnav-menu-item"><a href="notifications.php">All Notifications</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="seedbonus.php?shop">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>Seedbonus Shop</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/seedbonus-icon-1.png" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="seedbonus-breakdown.php">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>My Seedbonus Rate</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/seedbonus-icon-1.png" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <a href="support.php">Help</a>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="support.php">Contact Staff</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="faq.php">
+                                            <div class="submenu-w-icon">
+                                                                                                <div>FAQ | Troubleshoot</div>
+                                                                                                    <img src="https://www.torrentbd.net/images/troubleshoot-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                                        <div class="cnav-menu-item"><a href="rules.php">Site Rules</a></div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="faq.php?id=68">
+                                            <div class="submenu-w-icon">
+                                                                                                    <img src="https://www.torrentbd.net/images/troubleshoot-info-icon-1.svg" height="16" class="mr-10">
+                                                                                                <div>How can I improve my ratio?</div>
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                                        <div class="cnav-menu-item">
+                                        <a href="faq.php?id=118">
+                                            <div class="submenu-w-icon">
+                                                                                                    <img src="https://www.torrentbd.net/images/troubleshoot-info-icon-1.svg" height="16" class="mr-10">
+                                                                                                <div>Which torrent clients are allowed? ...</div>
+                                                                                            </div>
+                                        </a>
+                                    </div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item expandable">
+                                                    <span>More</span>
+                                                    <div class="menu-extension" style="overflow: hidden; max-width: 300px;">
+                                                                <div class="cnav-menu-item"><a href="preview.php">BBCode Preview</a></div>
+                                                                        <div class="cnav-menu-item"><a href="templates.php">My Templates</a></div>
+                                                                        <div class="cnav-menu-item"><a href="reseed-requests.php">Reseed Requests</a></div>
+                                                                        <div class="cnav-menu-item"><a href="user-classes.php">TBD User Classes</a></div>
+                                                                        <div class="cnav-menu-item"><a href="featured-torrents.php">Featured Torrents</a></div>
+                                                                        <div class="cnav-menu-item"><a href="feed.php?custom">RSS Feed</a></div>
+                                                                        <div class="cnav-menu-item"><a href="teams.php">Teams</a></div>
+                                                                        <div class="cnav-menu-item"><a href="forums.php?action=viewtopic&topicid=12995">Internal Claim Section</a></div>
+                                                            </div>
+                    </div>
+                                        <div class="cnav-menu-item"><a href="donate.php">Donate</a></div>
+                                <div class="cnav-menu-item" style="width: 85px;"></div>
+        </div>
+    </div>
+
+    <ul class="side-nav" id="mobile-demo">
+                        <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">Movie<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="movies.php">Movie (All)</a></li>
+                                                                                        <li><a href="movies.php?module=trending">Trending Now</a></li>
+                                                                                        <li>
+                                                <a href="movies.php?module=new">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>New Movies</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/new-label-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                                        <li><a href="movies.php?module=filter&sort=gbb">Top Rated</a></li>
+                                                                                        <li><a href="movies.php">All Movies</a></li>
+                                                                                        <li><a href="watchlists.php?type=movie">Movie Watchlists</a></li>
+                                                                                        <li>
+                                                <a href="index.php?initK&type=movies">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>Search Movies</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/search-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">TV<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="tv.php">TV (All)</a></li>
+                                                                                        <li><a href="tv.php?module=trending">Trending Now</a></li>
+                                                                                        <li>
+                                                <a href="tv.php?module=new">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>New Series</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/new-label-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                                        <li><a href="tv.php">All Series</a></li>
+                                                                                        <li><a href="watchlists.php?type=series">Series Watchlists</a></li>
+                                                                                        <li>
+                                                <a href="index.php?initK&type=tv">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>Search Series</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/search-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">Torrent<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="index.php?initK&all">Torrent (All)</a></li>
+                                                                                        <li>
+                                                <a href="torrents-upload.php">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>Upload New</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/add-new-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                                        <li><a href="torrents-today.php">Today's Torrents</a></li>
+                                                                                        <li><a href="bookmarks.php">Bookmarked Torrents</a></li>
+                                                                                        <li><a href="index.php?initK&cat=Movies">Movies</a></li>
+                                                                                        <li><a href="index.php?initK&cat=TV">TV</a></li>
+                                                                                        <li><a href="index.php?initK&cat=Games">Games</a></li>
+                                                                                        <li><a href="index.php?initK&cat=Anime">Anime</a></li>
+                                                                                        <li><a href="index.php?initK&cat=Music">Music</a></li>
+                                                                                        <li><a href="index.php?initK&cat=Tutorials">Tutorials</a></li>
+                                                                                        <li><a href="index.php?initK&cat=E%2Dbooks">e-Books</a></li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">Forum<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="forums.php">Forum (All)</a></li>
+                                                                                        <li><a href="forums.php?init=create-forum-topic">Create new Topic</a></li>
+                                                                                        <li><a href="forums.php?action=view_latest_topics">Latest Topics</a></li>
+                                                                                        <li><a href="bookmarks.php#forums">Bookmarked Topics</a></li>
+                                                                                        <li><a href="forums.php?action=userposts">My Posts</a></li>
+                                                                                        <li><a href="forums.php?action=usertopics">My Topics</a></li>
+                                                                                        <li>
+                                                <a href="index.php?initK&type=forums">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>Search Forums</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/search-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">Request<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="requests.php">Request (All)</a></li>
+                                                                                        <li><a href="requests.php?init=create-request">Request for a Torrent</a></li>
+                                                                                        <li><a href="requests.php">All Requests</a></li>
+                                                                                        <li><a href="requests.php?user_id=1000001">My Requests</a></li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">User<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="mailbox.php?inbox">Mailbox</a></li>
+                                                                                        <li><a href="account-settings.php">Account Settings</a></li>
+                                                                                        <li><a href="account-details.php">My Profile</a></li>
+                                                                                        <li><a href="notifications.php">All Notifications</a></li>
+                                                                                        <li>
+                                                <a href="seedbonus.php?shop">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>Seedbonus Shop</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/seedbonus-icon-1.png" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                                        <li>
+                                                <a href="seedbonus-breakdown.php">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>My Seedbonus Rate</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/seedbonus-icon-1.png" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">Help<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="support.php">Help (All)</a></li>
+                                                                                        <li><a href="support.php">Contact Staff</a></li>
+                                                                                        <li>
+                                                <a href="faq.php">
+                                                    <div class="submenu-w-icon">
+                                                                                                                <div>FAQ | Troubleshoot</div>
+                                                                                                                    <img src="https://www.torrentbd.net/images/troubleshoot-icon-1.svg" height="16" class="ml-10 mr-10">
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                                        <li><a href="rules.php">Site Rules</a></li>
+                                                                                        <li>
+                                                <a href="faq.php?id=68">
+                                                    <div class="submenu-w-icon">
+                                                                                                                    <img src="https://www.torrentbd.net/images/troubleshoot-info-icon-1.svg" height="16" class="mr-10">
+                                                                                                                <div>How can I improve my ratio?</div>
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                                        <li>
+                                                <a href="faq.php?id=118">
+                                                    <div class="submenu-w-icon">
+                                                                                                                    <img src="https://www.torrentbd.net/images/troubleshoot-info-icon-1.svg" height="16" class="mr-10">
+                                                                                                                <div>Which torrent clients are allowed? ...</div>
+                                                                                                            </div>
+                                                </a>
+                                            </li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li class="no-padding">
+                    <ul class="collapsible collapsible-accordion">
+                        <li>
+                            <a class="collapsible-header">More<i class="mdi-navigation-arrow-drop-down right"></i></a>
+                            <div class="collapsible-body">
+                                <ul>
+                                                                                <li><a href="preview.php">BBCode Preview</a></li>
+                                                                                        <li><a href="templates.php">My Templates</a></li>
+                                                                                        <li><a href="reseed-requests.php">Reseed Requests</a></li>
+                                                                                        <li><a href="user-classes.php">TBD User Classes</a></li>
+                                                                                        <li><a href="featured-torrents.php">Featured Torrents</a></li>
+                                                                                        <li><a href="feed.php?custom">RSS Feed</a></li>
+                                                                                        <li><a href="teams.php">Teams</a></li>
+                                                                                        <li><a href="forums.php?action=viewtopic&topicid=12995">Internal Claim Section</a></li>
+                                                                            </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                                <li><a href="donate.php">Donate</a></li>
+                        <div style="height: 100px;"></div>
+    </ul>   <!-- sideNav ends -->
+</header>
+
+
+    <div id="notif-wrapper" class="hidden">
+        <div style="width: 100%; display: flex; justify-content: center;">
+            <div id="notif-counter" class="z-depth-1"></div>
+            <div id="notif-container" class="hidden z-depth-2">
+                <div id="notif-container-header">
+                    <div id="notif-heading">Notifications</div>
+                    <div>
+                        <a href="notifications.php" id="v-a-notif-btn">View All</a>
+                        <span id="notif-close-btn">↙</span>
+                    </div>
+                </div>
+                <div id="notif-items-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="kuddus-trigger-container">
+        <a class="btn-large btn-floating" id="kuddus-trigger"><i class="material-icons">search</i></a>
+        <div id="kuddus-trigger-handle" class="hidden" title="Drag Search Button"><i class="material-icons">drag_handle</i></div>
+    </div>
+
+    <div id="kuddus-wrapper" class="hidden">
+        <div class="kuddus-title-bar" style="display: flex; justify-content: space-between;">
+            <div style="width: 80px;">&nbsp;</div>
+            <div>Khoj<span class="hide-on-small-only">, the Search</span></div>
+            <div id="kuddus-close" title="Close">⛌</div>
+        </div>
+        <div class="kuddus">
+            <input type="search" name="kuddus_searchkey" id="kuddus-searchkey" class="no-border-field kuddus-listener text-listener" placeholder="Search Torrents" autocomplete="off">
+            <select class="browser-default no-border-field kuddus-listener" name="kuddus_searchtype" id="kuddus-searchtype">
+                <option value="torrents">Torrents</option>
+                <option value="movies">Movies</option>
+                <option value="series">TV Series</option>
+                <option value="forums">Forums</option>
+                <option value="faq">FAQ</option>
+                <option value="users">Users</option>
+            </select>
+
+            <div id="kuddus-search-filters">
+                <div id="kuddus-search-filters-torrents" class="kuddus-tssf kuddus-search-filters-torrents">
+
+                    <div>
+                        <p class="tradio">
+                            <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test11" value="todays_torrent">
+                            <label for="test11">Today's Torrents</label>
+                        </p>
+                        <p class="tradio">
+                            <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test21" value="last_3_days">
+                            <label for="test21">Last 3 days Torrents</label>
+                        </p>
+                        <p class="tradio">
+                            <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test33" value="trending">
+                            <label for="test33">Trending Torrents</label>
+                        </p>
+                        <p class="tradio">
+                            <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test44" value="all_torrent">
+                            <label for="test44">Show All</label>
+                        </p>
+                    </div>
+
+                    <div style="height: 10px; ">&nbsp;</div>
+                                            <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="Movies"> <span class="tclabel">Movies</span>
+                        </div>
+                                                <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="TV"> <span class="tclabel">TV</span>
+                        </div>
+                                                <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="Games"> <span class="tclabel">Games</span>
+                        </div>
+                                                <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="Music"> <span class="tclabel">Music</span>
+                        </div>
+                                                <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="Anime"> <span class="tclabel">Anime</span>
+                        </div>
+                                                <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="E-books"> <span class="tclabel">E-books</span>
+                        </div>
+                                                <div class="tcheckbox ttcp">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="Tutorials"> <span class="tclabel">Tutorials</span>
+                        </div>
+                        
+                    <div class="flex row-wrap h-center relaxed mb-5" style="padding-top: 10px;">
+                        <div class="tcheckbox attr" style="margin-right: 15px;">
+                            <select class="browser-default select-override tradiopill-select kuddus-listener select-mod kuddus-sorter" name="kuddus_sort_filter"
+                                    style="position: initial; line-height: 20px; height: 20px; padding: 0; font-weight: normal; width: 120px; margin-left: auto;">
+                                <option disabled="disabled" selected="selected">&#8645; &nbsp; SORT BY</option>
+                                <option value="time">&#8595; &nbsp; Time</option>
+                                <option value="seeders">&#8595; &nbsp; Seeder</option>
+                                <option value="leechers">&#8595; &nbsp; Leecher</option>
+                                <option value="completed">&#8595; &nbsp; Completion</option>
+                                <option value="size_d">&#8595; &nbsp; Size (DESC)</option>
+                                <option value="size_a">&#8593; &nbsp; Size (ASC)</option>
+                                <option value="last_activity">&#8593; &nbsp; Last Activity</option>
+                            </select>
+                        </div>
+
+                                                    <div class="tcheckbox attr" title="Show Freeleech torrents only">
+                                <input type="checkbox" class="kuddus-listener" name="kuddus_tertiary_attributes" value="freeleech"> <span class="tclabel">Freeleech</span>
+                            </div>
+                            <div class="tcheckbox attr" title="Show TorrentBD Internal Releases only">
+                                <input type="checkbox" class="kuddus-listener" name="kuddus_tertiary_attributes" value="internal"> <span class="tclabel">Internal</span>
+                            </div>
+                        
+                        <div class="tcheckbox attr" title="Show torrents with active seeders only">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_tertiary_attributes" value="active"> <span class="tclabel">Active Only</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="kuddus-search-filters-movies"  class="kuddus-tssf hidden">
+                    <p class="tradio">
+                        <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test110" value="new_movies">
+                        <label for="test110">Newly Released</label>
+                    </p>
+                    <p class="tradio">
+                        <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test210" value="blockbuster_movies">
+                        <label for="test210">Top-Rated</label>
+                    </p>
+                    <p class="tradio">
+                        <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test330" value="trending_movies">
+                        <label for="test330">Trending in TBD</label>
+                    </p>
+
+                    <div style="height: 10px;">&nbsp;</div>
+
+                    <div class="flex h-center row-wrap media-filters">
+                        <p class="tradio">
+                            <select class="browser-default select-override kuddus-listener genre-filter border-teal" name="kuddus_movie_genre_filter">
+                                <option disabled="disabled" selected="selected">Genre</option>
+                                                                    <option value="Action">Action</option>
+                                                                        <option value="Adventure">Adventure</option>
+                                                                        <option value="Animation">Animation</option>
+                                                                        <option value="Comedy">Comedy</option>
+                                                                        <option value="Crime">Crime</option>
+                                                                        <option value="Drama">Drama</option>
+                                                                        <option value="Fantasy">Fantasy</option>
+                                                                        <option value="History">History</option>
+                                                                        <option value="Horror">Horror</option>
+                                                                        <option value="Musical">Musical</option>
+                                                                        <option value="Mystery">Mystery</option>
+                                                                        <option value="Romance">Romance</option>
+                                                                        <option value="Sci-Fi">Sci-Fi</option>
+                                                                        <option value="Thriller">Thriller</option>
+                                                                        <option value="War">War</option>
+                                                                        <option value="Western">Western</option>
+                                                                </select>
+                        </p>
+                        <p class="tradio">
+                            <input type="number" min="1930" max="2026" class="input-override kuddus-listener text-listener year-filter" name="kuddus_year_from_filter" placeholder="From Year">
+                        </p>
+                        <p class="tradio">
+                            <input type="number" min="1930" max="2026" class="input-override kuddus-listener text-listener year-filter" name="kuddus_year_to_filter" placeholder="To Year">
+                        </p>
+                    </div>
+
+                    <div class="center-align" style="max-width: 500px; margin: -12px auto 15px auto;">
+                        <label>Minimum Rating</label>
+                        <div class="range-field">
+                            <input type="range" name="min_rating" min="5" step=".5" max="9" style="border: none;" value="3" class="kuddus-listener kuddus-min-rating">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="kuddus-search-filters-series"  class="kuddus-tssf hidden">
+                    <p class="tradio">
+                        <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test1101" value="new_series">
+                        <label for="test1101">Newly Released</label>
+                    </p>
+                    <p class="tradio">
+                        <input class="with-gap kuddus-listener" name="kuddus_special_filters" type="radio" id="test3301" value="trending_series">
+                        <label for="test3301">Trending in TBD</label>
+                    </p>
+
+                    <br style="height: 15px;">
+                </div>
+
+                <div id="kuddus-search-filters-forums"  class="kuddus-tssf hidden">
+                    <div class="mt-10 flex h-center">
+                        <div class="tcheckbox attr ext">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_tertiary_attributes" value="forum_deep_search"> <span class="tclabel">Deep Search (Posts/Replies)</span>
+                        </div>
+                    </div>
+
+                    <div class="tradio with-select" style="width: 340px; margin-top: 10px;">
+                        <select class="browser-default select-override kuddus-listener genre-filter" name="kuddus_forum_section_filter" style="width: 100%;">
+                            <option disabled="disabled" selected="selected">Specific Forum Section</option>
+                                                            <option value="29">Anime & Manga</option>
+                                                                <option value="8">Announcements</option>
+                                                                <option value="14">Buy n Sell</option>
+                                                                <option value="33">Connection Issues</option>
+                                                                <option value="38">Game Issues</option>
+                                                                <option value="23">Game Tips</option>
+                                                                <option value="27">Games</option>
+                                                                <option value="22">Hacking Tips </option>
+                                                                <option value="4">Introduce Yourself  </option>
+                                                                <option value="26">ISP Queries</option>
+                                                                <option value="31">Miscellaneous</option>
+                                                                <option value="28">Movies & Shows</option>
+                                                                <option value="9">My collection</option>
+                                                                <option value="35">PC & Hardware Recommendation</option>
+                                                                <option value="13">Pc Tips</option>
+                                                                <option value="36">Router Recommendation</option>
+                                                                <option value="1">Rules & Regulations</option>
+                                                                <option value="42">Seedbox</option>
+                                                                <option value="25">Site Issues</option>
+                                                                <option value="40">Tutorials</option>
+                                                                <option value="12">Upload Competition</option>
+                                                                <option value="2">Upload Issues</option>
+                                                        </select>
+                    </div>
+
+                </div>
+
+                <div id="kuddus-search-filters-users" class="kuddus-tssf hidden">
+                                    </div>
+
+                <div id="kuddus-more-categories" class="kuddus-tssf kuddus-search-filters-torrents mt-15">MORE FILTERS &nbsp; ▽</div>
+
+                <div class="ttcs-container kuddus-tssf kuddus-search-filters-torrents extra-filters my-12 hidden">
+                                            <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="28"> <span class="tclabel" data-tippy-content="Anime: All" title="Anime: All">Anime: All</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="65"> <span class="tclabel" data-tippy-content="Apps: Android" title="Apps: Android">Apps: Android</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="18"> <span class="tclabel" data-tippy-content="Apps: PC" title="Apps: PC">Apps: PC</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="19"> <span class="tclabel" data-tippy-content="Apps: Mac" title="Apps: Mac">Apps: Mac</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="20"> <span class="tclabel" data-tippy-content="Apps: Linux" title="Apps: Linux">Apps: Linux</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="49"> <span class="tclabel" data-tippy-content="Cartoons: All" title="Cartoons: All">Cartoons: All</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="9"> <span class="tclabel" data-tippy-content="Documentaries: All" title="Documentaries: All">Documentaries: All</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="36"> <span class="tclabel" data-tippy-content="E-books: All" title="E-books: All">E-books: All</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="73"> <span class="tclabel" data-tippy-content="E-Books: Comics" title="E-Books: Comics">E-Books: Comics</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="77"> <span class="tclabel" data-tippy-content="E-Books: Manga" title="E-Books: Manga">E-Books: Manga</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="10"> <span class="tclabel" data-tippy-content="Games: PC" title="Games: PC">Games: PC</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="60"> <span class="tclabel" data-tippy-content="Games: Cracks | Patches" title="Games: Cracks | Patches">Games: Cracks | Patches</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="52"> <span class="tclabel" data-tippy-content="Games: Updates | DLC" title="Games: Updates | DLC">Games: Updates | DLC</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="81"> <span class="tclabel" data-tippy-content="Games: Backup" title="Games: Backup">Games: Backup</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="43"> <span class="tclabel" data-tippy-content="Games: PlayStation" title="Games: PlayStation">Games: PlayStation</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="14"> <span class="tclabel" data-tippy-content="Games: Xbox" title="Games: Xbox">Games: Xbox</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="17"> <span class="tclabel" data-tippy-content="Games: Other Console" title="Games: Other Console">Games: Other Console</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="86"> <span class="tclabel" data-tippy-content="Movies: Blu-Ray Lossless 4K" title="Movies: Blu-Ray Lossless 4K">Movies: Blu-Ray Lossless 4K</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="76"> <span class="tclabel" data-tippy-content="Movies: Blu-Ray Lossless 1080p" title="Movies: Blu-Ray Lossless 1080p">Movies: Blu-Ray Lossless 1080p</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="80"> <span class="tclabel" data-tippy-content="Movies: Blu-Ray 4K" title="Movies: Blu-Ray 4K">Movies: Blu-Ray 4K</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="47"> <span class="tclabel" data-tippy-content="Movies: Blu-Ray 1080p" title="Movies: Blu-Ray 1080p">Movies: Blu-Ray 1080p</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="42"> <span class="tclabel" data-tippy-content="Movies: Blu-Ray 720p" title="Movies: Blu-Ray 720p">Movies: Blu-Ray 720p</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="24"> <span class="tclabel" data-tippy-content="Movies: Blu-Ray SD" title="Movies: Blu-Ray SD">Movies: Blu-Ray SD</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="82"> <span class="tclabel" data-tippy-content="Movies: WEB-DL 4K" title="Movies: WEB-DL 4K">Movies: WEB-DL 4K</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="55"> <span class="tclabel" data-tippy-content="Movies: WEB-DL" title="Movies: WEB-DL">Movies: WEB-DL</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="83"> <span class="tclabel" data-tippy-content="Movies: WEBRip" title="Movies: WEBRip">Movies: WEBRip</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="46"> <span class="tclabel" data-tippy-content="Movies: HD-Rip" title="Movies: HD-Rip">Movies: HD-Rip</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="1"> <span class="tclabel" data-tippy-content="Movies: DVDRip" title="Movies: DVDRip">Movies: DVDRip</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="4"> <span class="tclabel" data-tippy-content="Movies: CAM | TS | DVDScr | Pre-DVD" title="Movies: CAM | TS | DVDScr | Pre-DVD">Movies: CAM | TS | DVDScr | Pre-DVD</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="67"> <span class="tclabel" data-tippy-content="Movies: 3D" title="Movies: 3D">Movies: 3D</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="3"> <span class="tclabel" data-tippy-content="Movies: Unrated" title="Movies: Unrated">Movies: Unrated</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="2"> <span class="tclabel" data-tippy-content="Movies: Packs" title="Movies: Packs">Movies: Packs</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="22"> <span class="tclabel" data-tippy-content="Music: Audio" title="Music: Audio">Music: Audio</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="71"> <span class="tclabel" data-tippy-content="Music: Lossless" title="Music: Lossless">Music: Lossless</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="25"> <span class="tclabel" data-tippy-content="Music: Video" title="Music: Video">Music: Video</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="64"> <span class="tclabel" data-tippy-content="Music: Concerts | Live Shows" title="Music: Concerts | Live Shows">Music: Concerts | Live Shows</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="26"> <span class="tclabel" data-tippy-content="Music: Radio" title="Music: Radio">Music: Radio</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="38"> <span class="tclabel" data-tippy-content="Other: Mobile Phone" title="Other: Mobile Phone">Other: Mobile Phone</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="44"> <span class="tclabel" data-tippy-content="Other: Religious" title="Other: Religious">Other: Religious</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="40"> <span class="tclabel" data-tippy-content="Other: Miscellaneous" title="Other: Miscellaneous">Other: Miscellaneous</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="70"> <span class="tclabel" data-tippy-content="Sports: Football" title="Sports: Football">Sports: Football</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="6"> <span class="tclabel" data-tippy-content="Sports: Pro Wrestling" title="Sports: Pro Wrestling">Sports: Pro Wrestling</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="48"> <span class="tclabel" data-tippy-content="Sports: All" title="Sports: All">Sports: All</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="39"> <span class="tclabel" data-tippy-content="Tutorials: All" title="Tutorials: All">Tutorials: All</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="84"> <span class="tclabel" data-tippy-content="TV: Episodes - 4K" title="TV: Episodes - 4K">TV: Episodes - 4K</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="61"> <span class="tclabel" data-tippy-content="TV: Episodes - 720p | 1080p" title="TV: Episodes - 720p | 1080p">TV: Episodes - 720p | 1080p</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="5"> <span class="tclabel" data-tippy-content="TV: Episodes - SD" title="TV: Episodes - SD">TV: Episodes - SD</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="85"> <span class="tclabel" data-tippy-content="TV: Packs - 4K" title="TV: Packs - 4K">TV: Packs - 4K</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="62"> <span class="tclabel" data-tippy-content="TV: Packs - 720p | 1080p" title="TV: Packs - 720p | 1080p">TV: Packs - 720p | 1080p</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="41"> <span class="tclabel" data-tippy-content="TV: Packs - SD" title="TV: Packs - SD">TV: Packs - SD</span>
+                        </div>
+                                                <div class="tcheckbox ttcs">
+                            <input type="checkbox" class="kuddus-listener" name="kuddus_torrent_cats" value="66"> <span class="tclabel" data-tippy-content="TV: Awards | Ceremonies" title="TV: Awards | Ceremonies">TV: Awards | Ceremonies</span>
+                        </div>
+                                        </div>
+
+                <div class="kuddus-common-filters kuddus-lang-filters extra-filters-torrents hidden" style="margin-top: 5px;">
+                    <div class="tradiopill elf">
+                        <input class="kuddus-listener" name="kuddus_secondary_filters" type="radio" id="trp1" value="1">
+                        <label for="trp1">English</label>
+                    </div>
+                    <div class="tradiopill">
+                        <input class="kuddus-listener" name="kuddus_secondary_filters" type="radio" id="trp3" value="8">
+                        <label for="trp3">Bangla</label>
+                    </div>
+                    <div class="tradiopill">
+                        <input class="kuddus-listener" name="kuddus_secondary_filters" type="radio" id="trp2" value="3">
+                        <label for="trp2">Hindi</label>
+                    </div>
+                    <div class="tradiopill ell" style="position: relative;">
+                        <input type="radio" id="trp9">
+                        <label for="trp9">&nbsp;</label>
+                        <select class="browser-default tradiopill-select kuddus-listener no-border-field" name="kuddus_secondary_filters_extended">
+                            <option disabled="disabled" selected="selected">Other</option>
+                                                            <option value="18">Arabic</option>
+                                                                <option value="14">Bulgarian</option>
+                                                                <option value="5">Chinese</option>
+                                                                <option value="15">Czech</option>
+                                                                <option value="24">Danish</option>
+                                                                <option value="25">Dutch</option>
+                                                                <option value="16">Filipino</option>
+                                                                <option value="26">Finnish</option>
+                                                                <option value="2">French</option>
+                                                                <option value="9">German</option>
+                                                                <option value="27">Greek</option>
+                                                                <option value="45">Gujarati</option>
+                                                                <option value="28">Hebrew</option>
+                                                                <option value="17">Hungarian</option>
+                                                                <option value="30">Icelandic</option>
+                                                                <option value="31">Indonesian</option>
+                                                                <option value="32">Irish</option>
+                                                                <option value="12">Italian</option>
+                                                                <option value="7">Japanese</option>
+                                                                <option value="41">Kannada</option>
+                                                                <option value="10">Korean</option>
+                                                                <option value="33">Malayalam</option>
+                                                                <option value="44">Mandarin</option>
+                                                                <option value="34">Marathi</option>
+                                                                <option value="35">Norwegian</option>
+                                                                <option value="43">Panjabi</option>
+                                                                <option value="36">Persian</option>
+                                                                <option value="37">Polish</option>
+                                                                <option value="38">Portuguese</option>
+                                                                <option value="39">Romanian</option>
+                                                                <option value="13">Russian</option>
+                                                                <option value="19">Serbian</option>
+                                                                <option value="6">Spanish</option>
+                                                                <option value="20">Swedish</option>
+                                                                <option value="21">Tamil</option>
+                                                                <option value="11">Telugu</option>
+                                                                <option value="40">Thai</option>
+                                                                <option value="22">Turkish</option>
+                                                                <option value="4">Urdu</option>
+                                                                <option value="23">Vietnamese</option>
+                                                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="kuddus-results-container" class="overflow-x"></div>
+
+            <div class="kuddus-resetter-container">
+                <div id="kuddus-resetter" class="hidden">CLEAR <i class="material-icons left">clear_all</i></div>
+            </div>
+            <div class="kuddus-loading-container">
+                <span id="kuddus-loading">Loading ...</span>
+            </div>
+
+        </div>
+    </div>
+<main>
+    <div class="" id="parent-block">
+        <!-- left block -->
+        <div id="left-block" class="">
+            <!-- left block container -->
+            <div id="left-block-container">
+                <!-- login card -->
+                <div class="card margin-t-0">
+
+                    <div class="card-image waves-effect waves-block waves-light pt-5">
+                        <img class="activator circle avatar" src="https://www.torrentbd.net/images/default_avatar.png" style="margin:auto;" onerror="this.src='images/default_avatar.png'">
+                    </div>
+
+                    <div class="card-content pt-15">
+                        <span class="card-title activator grey-text text-darken-4" title="View More"><span class="tbdrank power-user">sample_user</span><i style="color: #00acc1" class="material-icons right">change_history</i></span>
+                        <p style="font-size: 1rem; font-family: 'Oswald'; margin-bottom: 22px;" title="User Class">
+                            <!--  <i class="material-icons" style="font-size: 1rem;">class</i> -->
+                            <span class="tbdrank power-user">Power User</span>
+                        </p>
+
+                        <table class="table profile-info-table">
+                            <tr>
+                                <td>Uploaded</td>
+                                <td>1.00 GiB</td>
+                            </tr>
+                            <tr>
+                                <td>Downloaded</td>
+                                <td>512.00 MiB</td>
+                            </tr>
+                            <tr>
+                                <td>Ratio</td>
+                                <td>2.00</td>
+                            </tr>
+                            <tr>
+                                <td>Seedbonus</td>
+                                <td><a href="seedbonus.php" id="user-sb" data-tippy-content="Use it to redeem Upload credit, Rank upgrade, Username change & more. Click for details." data-tippy-allowHTML="true">123.45</a></td>
+                            </tr>
+                                                            <tr>
+                                    <td>Referrals</td>
+                                    <td><a href="refer.php" data-tippy-content="Use it to refer users for TorrentBD registration.">3</a></td>
+                                </tr>
+                                                                <tr>
+                                    <td>FL Tokens</td>
+                                    <td><a href="#fl-tokens-modal" class="modal-trigger" data-tippy-content="Use it to enable Sitewide Freeleech for 24 hours.">8</a></td>
+                                </tr>
+                                                            <tr>
+                                <td>Activity</td>
+                                <td class="flex">
+                                    <a class="flex" href="activities.php" data-tippy-content="Number of torrents you are seeding & leeching. Click for details." data-tippy-allowHTML="true">
+                                        <div class="mr-8" style="color: #66bb6a;">↑ <span class="uc-seeding">...</span></div>
+                                        <div style="color: #ef5350;">↓ <span class="uc-leeching">...</span></div>
+                                    </a>
+                                </td>
+                            </tr>
+                                                                <tr>
+                                        <td>Seed to go</td>
+                                        <td><a href="hnr.php" data-tippy-content="Number of torrents you need to seed. Click to know more."><span class="green-text"><b>3</b></span></a></td>
+                                    </tr>
+                                                                <tr>
+                                <td colspan="2" class="pt-20">
+                                    <form name="color_scheme_form" method="post" action="ajscripts.php">
+                                        <input type="hidden" name="task" value="switchColorScheme">
+                                        <input type="hidden" name="redirect_to" value="/">
+
+                                        <div class="flex h-center v-center">
+                                                                                            <button type="submit" class="btn-no-style theme-toggle-btn" data-tippy-content="Switch to Bright Theme">
+                                                    <img src="https://www.torrentbd.net/images/theme-switch-light.svg" style="height: 30px;">
+                                                </button>
+                                                                                    </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card-action accc account-action-buttons">
+                        <a class="accc-btn" href="mailbox.php?inbox" data-tippy-content="Mailbox">
+                            <i class="material-icons ">mail</i>
+                                                    </a>
+                        <a class="accc-btn notif" href="notifications.php" data-tippy-content="Notifications"><i class="material-icons">notifications</i></a>
+                        <a class="accc-btn" href="account-settings.php" data-tippy-content="Account Settings"><i class="material-icons">settings</i></a>
+                        <a class="accc-btn" href="account-details.php?id=1000001" data-tippy-content="My Profile"><i class="material-icons">account_circle</i></a>
+                        <form action="account-logout.php" method="POST" class="inline">
+                            <button type="submit" name="submit" value="logout" class="accc-btn" style="background: none; border: none; color: var(--link-color);" href="account-logout.php" data-tippy-content="Logout"><i class="material-icons">logout</i></button>
+                        </form>
+                                            </div>
+
+                    <div class="card-reveal">
+                        <span class="card-title">sample_user<i class="material-icons right">close</i></span>
+                        <p>Activity:
+                            <span class="green-text" title="Currently Seeding"><i class="tiny material-icons">file_upload</i><span class="uc-seeding"></span></span> &nbsp;&nbsp;
+                            <span class="red-text" title="Currently Downloading"><i class="tiny material-icons">file_download</i><span class="uc-leeching"></span></span></p>
+                        <p>Privacy Level: Normal</p>
+                        <p>IP Address: 203.0.113.8</p>
+                        <p>Upload Reputation: 0</p>
+                        <p><br></p>
+                        <p>
+                            <a href="download-history.php" target="_blank">Download History</a>
+                        </p>
+                        <p>
+                            <a href="support.php?user=1000001" target="_blank">Support Tickets</a>
+                        </p>
+                        <p>
+                            <a href="forums.php?action=userposts" target="_blank">Forum Posts</a>
+                        </p>
+                    </div>
+                </div>    <!-- login card -->
+
+
+
+                
+                <div class="card">
+                    <div class="card-content staff-todo-container" style="padding: 1px 10px; text-align: center;">
+                        <h6>My Links</h6>
+                        <hr>
+                        <div class="personal-links py-5 d-flex space-evenly flex-wrap">
+                            <div data-tippy-content="Bookmarks (Torrents & Forums)"><a href="bookmarks.php">
+                                    <img src="images/icon-bookmark-2.png" height="27">
+                                </a></div>
+                            <div data-tippy-content="Watchlists (Movies & Series)"><a href="watchlists.php">
+                                    <img src="images/icon-watchlist.png" height="27"></a></div>
+                            <div data-tippy-content="Templates"><a href="templates.php"><img src="images/icon-template.png" height="27">
+                                </a></div>
+                            <div data-tippy-content="Tracker Status"><a href="istrackerup.php">
+                                    <img src="images/icon-tracker-3.png" height="27">
+                                </a></div>
+                            <div data-tippy-content="My Torrent Uploads"><a href="account-details.php?id=1000001#torrents">
+                                    <img src="images/icon-upload.png" height="27">
+                                </a></div>
+                                                    </div>
+                    </div>
+                </div>
+
+
+                <!-- static cards -->
+<!--                <ul class="collapsible" data-collapsible="accordion">-->
+<!--                    <li>-->
+<!--                        <div class="collapsible-header" onclick="loadPopularTorrentsPanel()"><i class="material-icons orange600">trending_up</i>Trending Torrents</div>-->
+<!--                        <div class="collapsible-body">-->
+<!--                            <div id="opular-torrents-panel" class="collection">-->
+<!--                                <div class="loading-container">-->
+<!--                                    <div class="loader-dzg"></div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </li>-->
+<!--                </ul>-->
+
+
+
+                <ul class="collapsible" data-collapsible="accordion">
+
+                    <!-- polls -->
+                    <li>
+                        <div class="collapsible-header" onclick="loadPollsPanel()"><i class="material-icons orange600">assessment</i>Poll <i id="new_poll_notif" class="material-icons right" style="color:#1e88e5; display:none">priority_high</i></div>
+                        <div class="collapsible-body">
+                            <div id="polls-panel" class="row">
+                                <div class="loading-container">
+                                    <div class="loader-dzg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>   <!-- polls -->
+
+                    <!-- top uploaders -->
+                    <li>
+                        <div class="collapsible-header" onclick="loadTopUploadersPanel()"><img class="title-glyph" src="images/top-uploaders-icon.png"> Top Uploaders</div>
+                        <div class="collapsible-body toggle-trigger-dyn">
+                            <div id="top-uploaders-panel" class="row">
+                                <div class="loading-container">
+                                    <div class="loader-dzg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>   <!-- top uploaders -->
+
+                    <!-- stats -->
+                    <li>
+                        <div class="collapsible-header" onclick="loadStatsPanel()"><i class="material-icons orange600">view_list</i>Site Stats</div>
+                        <div class="collapsible-body">
+                            <div id="stats-panel" class="row">
+                                <div class="loading-container">
+                                    <div class="loader-dzg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>   <!-- stats -->
+
+                </ul>
+
+
+                <!-- dynamic cards -->
+                <ul class="collapsible">
+
+                    <!-- forums -->
+                    <div id="forums-panel-activator" class="collapsible-header" onclick="toggleForumsPanel()">
+                        <i class="material-icons orange600">question_answer</i>Forums <span class="right"><i class="material-icons">arrow_drop_down</i></span>
+                    </div>
+                    <div id="forums-panel-container" class="collapsible-body toggle-outline">
+                        <div id="forums-panel" class="row toggle-trigger-dyn">
+                            <div class="loading-container">
+                                <div class="loader-dzg"></div>
+                            </div>
+                        </div>
+                    </div>    <!-- forums -->
+
+                </ul>   <!-- dynamic cards -->
+
+            </div>   <!-- #left-block-container -->
+        </div>      <!-- #left-block -->
+
+        <!-- middle block -->
+        <div id="middle-block" class="">
+
+
+
+    <style>
+        .card-panel {
+            padding: 0px;
+        }
+
+        .news-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .shout-table td {
+            padding: 5px;
+        }
+
+        .torrent-filters p {
+            display: inline-block;
+            padding: .3rem 2.5rem .3rem 0;
+
+        }
+
+        [type="checkbox"] + label {
+            padding-left: 30px;
+        }
+
+        .news-header {
+            margin-top: -3px;
+            font-weight: 200;
+            font-style: italic;
+            font-size: .8em;
+            margin-bottom: 1.5em;
+        }
+
+        .shouts, .shouts i {
+            font-size: 0.9rem;
+        }
+
+        .shout-time {
+            color: #9e9e9e;
+            margin-right: .6rem;
+        }
+
+        .shouts-send .btn {
+            padding: 0 .8rem;
+            margin-right: .5rem;
+        }
+
+        /*.home-search-wrapper {
+          position: relative;
+        }
+        .home-search-wrapper i {
+          position: absolute;
+            font-size: 24px;
+            top: 14px;
+            left: 10px;
+        }
+        input.home-search-input {
+          width: 90%;
+          padding: 8px 0px 8px 30px;
+            height: 20px;
+            transition: all 200ms ease;
+        }*/
+
+        .carousel {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            height: 300px;
+            -webkit-perspective: 500px;
+            perspective: 500px;
+            -webkit-transform-style: preserve-3d;
+            transform-style: preserve-3d;
+            -webkit-transform-origin: 0% 50%;
+            transform-origin: 0% 50%;
+        }
+
+        .carousel .carousel-item {
+            display: none;
+            text-align: center;
+            width: 200px;
+            height: 250px;
+            position: absolute;
+            top: -30px;
+            left: 0;
+        }
+
+        .carousel .carousel-item img {
+            max-width: 97%;
+            max-height: 97%;
+        }
+
+        .carousel-text {
+            margin-top: .2rem;
+            font-size: .9rem;
+        }
+
+        .carousel-text i {
+            margin-top: 10px;
+        }
+
+        .carousel-text-items {
+            padding: 0rem .4rem;
+        }
+
+        .new-torrent-tag {
+            font-size: .8rem;
+            background: #00666a;
+            color: white;
+            padding: .1rem .4rem;
+            border-radius: .2rem;
+            margin-left: .5rem;
+        }
+
+        .trending {
+            padding: 1rem !important;
+            overflow: auto !important;
+        }
+
+        #news-outline img {
+            max-width: 95%;
+        }
+
+        .shouts-send {
+            padding: 0px 2px !important;
+        }
+
+        .torr-search-label {
+            font-size: 1rem !important;
+        }
+
+        #shout-history-wrapper {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            background: rgba(33, 33, 33, 0.8);
+            z-index: 1000;
+            display: none;
+        }
+
+        #shout-history-container {
+            background: white;
+            width: 65%;
+            margin: auto;
+            height: 80%;
+            margin-top: 4%;
+        }
+
+        #shout-history {
+            padding: .5rem 1.2rem !important;
+            font-size: .9rem;
+            overflow-y: auto;
+            height: 90%;
+        }
+
+        #shout-history i {
+            font-size: .9rem;
+        }
+
+        @media (max-width: 991px) {
+            #shout-history-container {
+                width: 86%;
+                margin-top: 8%;
+            }
+        }
+
+    </style>
+
+
+    <div class="row card-panel">
+        <div class="col s12 content-title toggle" onclick="toggleExclusives()">
+            <h6 class="left">Exclusives</h6>
+            <span class="right toggle-indicator"><i class="material-icons">arrow_drop_down</i></span>
+        </div>
+
+        <span id="exclusives-outline" class="toggle-outline">
+  <div class="col s12 exclusives">
+
+    <div class="carousel">
+            <a class="carousel-item tooltipped" href="torrents-details.php?id=1342501&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Klara and the Sun 2026 1080p MA WEB-DL DDP5 1 H 264-BYNDR | 6.98 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BNjQ1YzgwMTMtZDRhNC00MDE0LWFmODctM2ZlNjg5MmNiMDI1XkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">87</span> |
+                <span class="carousel-text-items red-text">0</span> |
+                <span class="carousel-text-items orange100">241</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343772&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="The Further Mis-Adventures Of Cliff Booth 2026 1080p NF WEB-DL DDP5 1 Atmos H 264-BYNDR | 7.95 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BMDgzOWExNGMtOWVhNy00ZGVlLTg1MDQtODA4NWFjOTM5MzE1XkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">179</span> |
+                <span class="carousel-text-items red-text">12</span> |
+                <span class="carousel-text-items orange100">228</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343751&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Nocturne S01 1080p ATVP WEB-DL DDP5 1 Atmos H 264-BYNDR | 35.25 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BOGNhNWU1MWQtOTljMy00ZDhkLTk0YjQtZGY3MWQ5ZGQ2YWQyXkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">43</span> |
+                <span class="carousel-text-items red-text">5</span> |
+                <span class="carousel-text-items orange100">52</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343750&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Maxton Hall The World Between Us S03 1080p AMZN WEB-DL DUAL DD+5 1 H 264-YRNLS | 13.20 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/posters/vQNPi6tyBvnjS3sGR5xGHgYY27792190.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">13</span> |
+                <span class="carousel-text-items red-text">1</span> |
+                <span class="carousel-text-items orange100">18</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343707&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="The Cat In The Hat 2026 1080p MA WEB-DL DDP5 1 Atmos H 264-BYNDR | 6.49 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/posters/MtgIhZsBfvPqdCkbtrhEEQYY2321555.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">83</span> |
+                <span class="carousel-text-items red-text">1</span> |
+                <span class="carousel-text-items orange100">148</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343484&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Ace Combat 8: Wings of Theve-voices38 | 121.03 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/uploads/images/259c287540ff652f07fb.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">104</span> |
+                <span class="carousel-text-items red-text">3</span> |
+                <span class="carousel-text-items orange100">269</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343420&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Tulsa King S04 1080p AMZN WEB-DL DDP5.1 Atmos H.264-FLUX | 17.70 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/posters/u7yVMZAwJoYtzfuo3QaYXAYY16358384.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">155</span> |
+                <span class="carousel-text-items red-text">4</span> |
+                <span class="carousel-text-items orange100">349</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343417&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Ray Gunn 2026 1080p NF WEB-DL DDP5 1 Atmos H 264-BYNDR | 4.81 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/posters/hGjJV49AZcBkBSG8Z6zAjwYY18270542.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">446</span> |
+                <span class="carousel-text-items red-text">4</span> |
+                <span class="carousel-text-items orange100">923</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343349&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="O M Operation Mole Udhiram The Blood Wood 2026 1080p NF WEB-DL DUAL DDP5 1 H 264-TorrentBD | 8.72 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BMzhmNTM4MzEtODBmZi00YmQ1LThiMzEtMWQ2YWM0YTAxOGIzXkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">521</span> |
+                <span class="carousel-text-items red-text">5</span> |
+                <span class="carousel-text-items orange100">1282</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343153&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="I Play Rocky 2026 1080p AMZN WEB-DL DDP5 1 Atmos H 264-BYNDR | 8.31 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BNDBlNzdhYTktNWJkYS00YTVkLTgxNzMtMjcyZGU2ZmZkZmI0XkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">212</span> |
+                <span class="carousel-text-items red-text">0</span> |
+                <span class="carousel-text-items orange100">522</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1343137&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Paper Tiger 2026 1080p AMZN WEB-DL DDP5 1 H 264-BYNDR | 7.79 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BMWRlNDNmNGQtY2ExMy00OWI4LTllNWQtZjA5YWQzZmNlYmI4XkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">172</span> |
+                <span class="carousel-text-items red-text">1</span> |
+                <span class="carousel-text-items orange100">379</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1342922&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Batman Knightfall Part 2: Knightquest 2026 1080p BluRay DD+5.1 x264-ZoroSenpai | 8.26 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/uploads/images/317dcdc5cc60b94d3b00.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">281</span> |
+                <span class="carousel-text-items red-text">3</span> |
+                <span class="carousel-text-items orange100">867</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1342790&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Proxies 2026 1080p NF WEB-DL DUAL DDP 5 1 Atmos H 264-TeamSyndicate | 7.59 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BODg2OWExMmItNzJlNi00ZjJkLTljYmYtMGMyNGM0OWI3NmRmXkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">50</span> |
+                <span class="carousel-text-items red-text">1</span> |
+                <span class="carousel-text-items orange100">100</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1342653&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Naza 2026 1080p iT WEB-DL DD 5.1 H.264-Kitsune | 3.79 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://www.torrentbd.net/uploads/images/1e41fa9887ed903c05e9.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">142</span> |
+                <span class="carousel-text-items red-text">0</span> |
+                <span class="carousel-text-items orange100">412</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1342513&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="DRUMMER BOY 2026 1080p AMZN WEB-DL DDP5 1 H 264-CHORTLE | 7.36 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BMjBkOGM3ZjMtYjcxMy00ZDAzLTllYTgtYjMxOTJjNTVjNTM0XkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">14</span> |
+                <span class="carousel-text-items red-text">1</span> |
+                <span class="carousel-text-items orange100">28</span>               
+              </p>
+            </a>
+                <a class="carousel-item tooltipped" href="torrents-details.php?id=1342506&amp;hit=1"
+           target="_blank" data-position="top" data-delay="0"
+           data-tooltip="Wildwood 2026 1080p AMZN WEB-DL DDP5 1 Atmos H 264-BYNDR | 7.73 GiB">
+              <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                   data-src="https://m.media-amazon.com/images/M/MV5BN2JjOGQ1OGMtZmUwYS00YmQ2LTllNzQtZjU2YjY1NzM2NzJjXkEyXkFqcGc@._V1_SX300.jpg">
+              <p class="carousel-text">
+                <span class="carousel-text-items green-text">448</span> |
+                <span class="carousel-text-items red-text">1</span> |
+                <span class="carousel-text-items orange100">1346</span>               
+              </p>
+            </a>
+            
+        </div>
+  </div>
+  </span>
+
+    </div>
+
+    <div id="shoutbox-container" class="row card-panel shoutbox-container">
+        <div class="col s12 content-title toggle" onclick="toggleShoutbox()">
+            <h6 class="left">Shoutbox <sup class="hidden" id="tx-spm" data-tippy-content="<div class='tx-center'>ShoutBox Pro Max <div class='mt-2 tx-bold tx-italic'>Bigger, better</div><div class='mt-8'><img height='17' src='https://www.torrentbd.net/images/smilies/em_poo_frozen.png'></div></div>" data-tippy-allowHTML="true">Pro Max</sup></h6>
+            <div class="right d-flex">
+                <div id="shout-siv" class="px-12 hidden" data-tippy-content="Refocus on Shoutbox"><i class="material-icons tx-muted">control_camera</i></div>
+                <div id="shout-expander" class="px-12" data-tippy-content="Shoutbox Pro Max"><i class="material-icons">crop_free</i></div>
+                <div class=" toggle-indicator ml-15"><i class="material-icons">arrow_drop_down</i></div>
+            </div>
+        </div>
+
+        <div id="shoutbox-outline" class="toggle-outline" style="width: 100%">
+            <div id="shouts-container" class="col s12 shouts" style="font-size: 1.01em; margin-bottom: 15px;">
+                <div class="loading-container">
+                    <div class="loader-spinner"></div>
+                </div>
+            </div>
+
+            <div id="shout-send-container" class="col s12">
+                <input id="shout_text" name="shout_text" type="text" class="shoutbox-text" placeholder="Shout 📣"
+                       autocomplete="off">
+
+                <div id="shout-ibb-container" class="d-flex">
+                    <span id="sendShoutBtn" class="inline-submit-btn" onclick="sendShout()"><i class="material-icons">send</i></span>
+                    <span class="inline-submit-btn" onclick="toggleSmilies()" title="Smilies & Stickers"><i class="material-icons">mood</i></span>
+                    <span id="shoutHistoryBtn" class="inline-submit-btn" onclick="getShoutHistory()" title="Shout History"><i class="material-icons">history</i></span>
+                </div>
+            </div>
+
+            <div class="col s12">
+                <div id="smilies-outline" class="toggle-outline">
+                    <div class="loading-container">
+                        <div class="loader-dzg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <div id="shout-history-wrapper">
+        <div id="shout-history-container" class="row z-depth-1">
+            <div class="col s12 content-title">
+                <h6 class="left">Shout History</h6>
+            </div>
+            <div id="shout-history" class="col s12">
+                <div class="loading-container">
+                    <div class="loader-dzg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--
+    /*********************************************************
+    *
+    * TORRENTS SECTION
+    *
+    **********************************************************/
+    !-->
+
+    <div class="row card-panel" id="hti-wrapper">
+        <div class="col s12 content-title">
+            <h6 class="left">Torrents</h6>
+            <span data-target="hti-settings-modal" class="modal-trigger right tooltipped mt-5 pointer ct-action-icon spin" data-tooltip="Torrent Filter Settings" data-position="left">
+                <i class="material-icons">settings</i>
+            </span>
+        </div>
+
+        <div class="col s12 torr-filter-container home relative pb-15" id="torr-index-wrapper">
+            <input type="text" name="sf" class="hti-sf-input">
+
+            <div class="hti-sf-block mt-25">
+                <div class="hti-sf active">
+                    All
+                </div>
+                <div class="hti-sf torr-sf">
+                    Staff Picks
+                </div>
+                <div class="hti-sf mto-sf hidden">
+                    Top-rated
+                </div>
+                <div class="hti-sf w-si">
+                    <span>Trending</span>
+                    <div class="hti-sf-si-block">
+                        <div class="hti-sf-si">Trending Weekly</div>
+                        <div class="hti-sf-si">Trending Monthly</div>
+                        <div class="hti-sf-si">Trending Quarterly</div>
+                        <div class="hti-sf-si">Trending Yearly</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hti-cf-block mt-30 ">
+                <!--          <div class="hti-cf">-->
+                <!--              <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_apps" name="torrent_category" value="Apps" />-->
+                <!--              <label for="cat_apps">Apps</label>-->
+                <!--          </div>-->
+                <!--          <div class="hti-cf">-->
+                <!--              <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_documentaries" name="torrent_category" value="Documentaries" />-->
+                <!--              <label for="cat_documentaries">Documentaries</label>-->
+                <!--          </div>-->
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories mto-filter filled-in" id="cat_movie" name="torrent_category"
+                           value="Movies"/>
+                    <label for="cat_movie">Movies</label>
+                </div>
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories mto-filter filled-in" id="cat_tv" name="torrent_category"
+                           value="TV"/>
+                    <label for="cat_tv">TV</label>
+                </div>
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_games" name="torrent_category"
+                           value="Games"/>
+                    <label for="cat_games">Games</label>
+                </div>
+
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_music" name="torrent_category"
+                           value="Music"/>
+                    <label for="cat_music">Music</label>
+                </div>
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_anime" name="torrent_category"
+                           value="Anime"/>
+                    <label for="cat_anime">Anime</label>
+                </div>
+                <!--          <div class="hti-cf">-->
+                <!--              <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_sports" name="torrent_category" value="Sports" />-->
+                <!--              <label for="cat_sports">Sports</label>-->
+                <!--          </div>-->
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_ebooks" name="torrent_category"
+                           value="E-books"/>
+                    <label for="cat_ebooks">E-books</label>
+                </div>
+                <div class="hti-cf">
+                    <input type="checkbox" class="torr-search-filter categories filled-in" id="cat_tutorials"
+                           name="torrent_category" value="Tutorials"/>
+                    <label for="cat_tutorials">Tutorials</label>
+                </div>
+
+            </div>
+
+            <div class="flex h-center flex-wrap">
+                <div class="hti-sb-block flex-grow-1 h-center mnw-50c mt-15 hidden">
+                    <input type="search" name="torrents_search" id="torrents_search" class="browser-default boxed mb-5" placeholder="Search by name" autocomplete="off">
+                </div>
+                
+                <div class="hti-stf-wrapper">
+                    <div class="hti-stf-block switch flex h-center flex-wrap pl-5 pr-5 mt-15 hidden">
+                        <div class="mr-5 ml-15 pt-8">
+                            <label>
+                                <input type="checkbox" class="torr-search-filter stf" id="freeleech_filter" name="freeleech_filter" value="true">
+                                <span class="lever compact" style="margin-top: -3px"></span>
+                                <span class="center compact" style="font-size: 1rem">Freeleech</span>
+                            </label>
+                        </div>
+                        <div class="mr-5 ml-15 pt-8">
+                            <label>
+                                <input type="checkbox" class="torr-search-filter stf" id="internal_release_filter" name="internal_release_filter" value="true">
+                                <span class="lever compact" style="margin-top: -3px"></span>
+                                <span class="center compact" style="font-size: 1rem">Internal</span>
+                            </label>
+                        </div>
+                        <div class="mr-5 ml-15 pt-8">
+                            <label>
+                                <input type="checkbox" class="torr-search-filter stf" id="active_filter" name="active_filter" value="true">
+                                <span class="lever compact" style="margin-top: -3px"></span>
+                                <span class="center compact" style="font-size: 1rem">Active</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="home-torrent-table-search" class="row" style="display: none; margin-bottom: 15px;">
+                <div class="input-field col s12">
+<!--                    <input id="torrents_search" name="torrents_search" type="text" class="home-search-input inline-submit-input center-align" placeholder="Search Torrents" autofocus="autofocus">-->
+                    <input type="hidden" name="spcat" id="spcat" value="">
+                    <!--            <label class="torr-search-label" for="torrents_search">Search Torrents</label>-->
+                    <!--            <button class="inline-submit-btn inline-btn-1 search-btn" onclick="searchTorrents()"><i class="material-icons">search</i></button>-->
+                </div>
+
+                <div class="col s12 torrent-filters center">
+                    <button class="btn btn-floating waves-effect waves-light tooltipped blue lighten-2" data-position="bottom" data-tooltip="Torrent Filters" data-delay="10" onclick="toggleCategories()">
+                        <i id="category-toggle-indicator" class="material-icons">add</i>
+                    </button>
+                    <!--            <button id="torr-reset-btn" class="btn btn-floating waves-effect waves-light red lighten-3 tooltipped" data-position="bottom" data-tooltip="Default Torrents List" data-delay="10" onclick="resetTorrents()" style="margin: 0rem 0rem 0rem 2rem; display: none;">-->
+                    <!--              <i class="material-icons">autorenew</i>-->
+                    <!--            </button>-->
+
+                </div>
+            </div>
+
+            <div class="torr-reset-btn-block mt-20">
+                <button id="torr-reset-btn" class="btn compact danger icon-round waves-effect waves-light tooltipped" data-position="bottom" data-tooltip="Reset filters" data-delay="10" onclick="mtt.resetTorrents()">
+                    <i class="material-icons">refresh</i>
+                </button>
+            </div>
+        </div>
+
+        <div id="hti-settings-modal" class="modal bottom-sheet" style="min-height: 30vh;">
+            <form action="ajscripts.php" class="silent-submit no-reset">
+                <input type="hidden" name="task" value="saveHtiFilterPreferences">
+                <div class="flex flex-column h-center pd-15">
+                    <h5 class="mb-20">Torrent Filter Settings</h5>
+
+                    <div class="mb-15">Here, you can choose which filters will appear on your homepage torrents section.</div>
+
+                    <div class="mt-10">
+                        <input type="checkbox" class="filled-in toggle-checker" data-target=".hti-cf-block" data-callback="scrollToHtiSf" id="hti_settings_category" name="hti_settings_category" value="yes" checked />
+                        <label for="hti_settings_category">Enable Category Filters</label>
+                    </div>
+
+                    <div class="mt-10">
+                        <input type="checkbox" class="filled-in toggle-checker" data-target=".hti-sb-block" data-callback="scrollToHtiSf" id="hti_settings_box" name="hti_settings_box" value="yes"  />
+                        <label for="hti_settings_box">Enable Search by Name</label>
+                    </div>
+
+                    <div class="mt-10">
+                        <input type="checkbox" class="filled-in toggle-checker" data-target=".hti-stf-block" data-callback="scrollToHtiSf" id="hti_settings_status" name="hti_settings_status" value="yes"  />
+                        <label for="hti_settings_status">Enable Status Filters</label>
+                    </div>
+
+                    <div class="tx-center">
+                        <button type="submit" class="btn mt-20">Save Preferences <i class="material-icons right">save</i></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- torrents table -->
+        <div id="torrents-main" class="col s12">
+            <div class="torrents-container" style="min-height: 40vh;">
+                <div class="loading-container">
+                    <div class="loader-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!--
+    /*********************************************************
+    *
+    * ONLINE USERS
+    *
+    **********************************************************/
+    -->
+
+    <div class="row card-panel">
+
+        <div class="col s12 content-title toggle" onclick="toggleOnlineUsers()">
+            <h6 class="left">Online Users</h6>
+            <span class="right toggle-indicator"><i class="material-icons">arrow_drop_down</i></span>
+        </div>
+
+        <span id="online-users-outline" class="toggle-outline">
+  <div class="col s12 online-users-content" style="padding: 1rem;">
+    <div class="loading-container">
+        <div class="loader-dzg"></div>
+    </div>
+  </div>
+  </span>
+
+    </div> <br>
+
+<!--    <a class="btn-floating btn waves-effect waves-light green darken-1 scrollToTop tooltipped hide-on-med-and-up"-->
+<!--       href="#" data-position="bottom" data-delay="50" data-tooltip="To Top">-->
+<!--        <i class="material-icons">keyboard_arrow_up</i>-->
+<!--    </a>-->
+
+    <a id="mto-switch" class="btn-floating waves-effect waves-light red lighten-1 tooltipped pulsate hidden" href="#" data-position="left" data-delay="30" data-tooltip="Toggle Media View">
+        <i class="material-icons">subscriptions</i>
+    </a>
+
+<!--    <div id="mto-switch" class="pointer" style="position: fixed; bottom: 16px; right: 23px; z-index: 1;">-->
+<!--                     <img src="--><!---" alt="" class="mto-icon">-->
+<!--        <i class="material-icons">movie</i>-->
+<!--    </div>-->
+
+    <!--
+    /*********************************************************
+    *
+    * JS CODES
+    *
+    **********************************************************/
+    -->
+
+    <script>
+        let exclusivesPaused = false;
+        let shoutBoxVisible = false;
+        let mttVisible = true;
+
+        $(document).ready(function () {
+            mtt.data.origin = 'home';
+
+                        shoutBoxVisible = true;
+            
+            $('#shout_text').on('keypress', function (e) {
+                if (e.which === 13) {
+                    sendShout();
+                }
+            });
+
+            $('#shout-send-container').on('mouseover', function () {
+                $('#shout_text').focus();
+            });
+            $('.shoutbox-container').on('mouseout', function () {
+                $('#shout_text').blur();
+            });
+
+            $('.exclusives').on('mouseover', function () {
+                exclusivesPaused = true;
+            });
+
+            $('.exclusives').on('mouseout', function () {
+                exclusivesPaused = false;
+            });
+
+            $('.carousel-item').on('swipe', function () {
+                exclusivesPaused = true;
+            });
+
+            $('.carousel').carousel({
+                padding: 170
+            });
+
+            autoplayExclusives();
+
+            setTimeout(function () { notifyHome(); }, 2500);
+        });
+
+        function autoplayExclusives() {
+            playExclusives();
+            setInterval(playExclusives, 2400);
+        }
+
+        $("#shout-history-wrapper").click(
+            function (e) {
+                if ($(e.target).closest("#shout-history").length === 0) {
+                    $("#shout-history-wrapper").fadeOut("fast");
+                }
+            }
+        );
+    </script>
+</div>  <!-- middle block -->
+</div>  <!-- .row ends -->
+</main>
+
+<div id="gpm" class="hidden">
+    <div id="gpm-wrapper" class="relative z-depth-1">
+        <div id="gpm-hide">⛌</div>
+        <div id="gpm-content"></div>
+    </div>
+</div>
+
+<!-- Scroll to top -->
+<a class="btn-floating waves-effect waves-light scrollToTop sm tooltipped" href="#" data-position="left" data-delay="30" data-tooltip="Scroll to Top">
+    <i class="material-icons">keyboard_arrow_up</i>
+</a>
+
+
+<div id="flash-message-container" >
+    <div id="flash-message-text-wrapper" class="flex" style="align-items: center;">
+        <div id="flash-message-icon"></div>
+        <div id="flash-message-text"></div>
+    </div>
+</div>
+
+<footer class="page-footer blue-grey darken-2" style="padding-top:0px">
+    <div class="footer-copyright">
+        <div class="container">
+            © TorrentBD | by ENiGMA
+            <a class="grey-text text-lighten-4 right">Served in 0.02 secs</a>        </div>
+    </div>
+</footer>
+<script src="https://www.torrentbd.net/themes/material/jquery.cookie.js"></script>
+<script src="https://www.torrentbd.net/themes/material/swal.js"></script>
+<script src="https://www.torrentbd.net/themes/material/sweetalert2/dist/sweetalert2.all.min.js"></script>
+<script src="https://www.torrentbd.net/themes/material/ifvisible.min.js"></script>
+<script src="https://www.torrentbd.net/themes/material/tippy.js/popper.min.js"></script>
+<script src="https://www.torrentbd.net/themes/material/tippy.js/tippy-bundle.umd.min.js"></script>
+<script src="https://www.torrentbd.net/themes/material/morph-5000.js?v=1.009"></script>
+<script src="https://www.torrentbd.net/themes/material/marquee.js"></script>
+<script src="https://www.torrentbd.net/themes/material/custom-ui-1001.js"></script>
+
+
+<script>
+    function init() {
+        var imgDefer = document.getElementsByTagName('img');
+        for (var i=0; i<imgDefer.length; i++) {
+            if(imgDefer[i].getAttribute('data-src')) {
+                imgDefer[i].setAttribute('src',imgDefer[i].getAttribute('data-src'));
+            }
+        }
+    }
+    $( document ).ready(function(){
+        init();
+        $(".button-collapse").sideNav();
+        $('.modal-trigger').leanModal({
+            dismissible: true, // Modal can be dismissed by clicking outside of the modal
+            opacity: .8, // Opacity of modal background
+            in_duration: 300, // Transition in duration
+            out_duration: 200, // Transition out duration
+        });
+        $('.datepicker').pickadate({
+            selectMonths: true, // Creates a dropdown to control month
+            selectYears: 60, // Creates a dropdown of 15 years to control year
+            format: 'yyyy-mm-dd'
+        });
+        $('.materialboxed').materialbox();
+        $('select').material_select();
+        $('.option').material_select();
+
+        if (currentUrlParams.has('initK')) {
+            showKuddus();
+            if (currentUrlParams.has('all')) {
+                $("input[name=kuddus_special_filters][value=all_torrent]").click().prop("checked", true);
+            }
+            else if (currentUrlParams.has('cat')) {
+                let catName = currentUrlParams.get('cat');
+                let catElement = $("input[value="+catName+"]", "#kuddus-search-filters-torrents");
+                catElement.trigger("click");
+                catElement.next(".tclabel").addClass("selected");
+            }
+            else if (currentUrlParams.has('type')) {
+                let kType = currentUrlParams.get('type');
+                determineSearchTypeFromUrl(kType);
+            }
+        }
+    });
+</script>
+
+<style>
+    .hidden { display: none !important; }
+    .padding-a-1p { padding: 1%; }
+    .padding-lr-1p { padding: 0 1%; }
+    .padding-tb-1p { padding: 1% 0; }
+
+    .spoiler-trigger { width: 28px; height: 28px; font-size: 24px !important; color: #ff8f00; display: block; margin-top: 5px; border: 2px solid #ff8f00; border-radius: 50%; cursor: pointer; }
+    .spoiler-content { margin-top: 7px; }
+
+    .ccomment-item { margin-top: 20px; padding: 0; }
+
+    @media only screen and (max-width: 400px) {
+        .kuddus-common-filters { display: none !important; }
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        $("body").on("click", ".spoiler-trigger", function () {
+            toggleSpoilerContent($(this));
+        });
+    });
+
+    function toggleSpoilerContent(element) {
+        let target = element.next(".spoiler-content");
+        if (element.attr("title") === 'Show More') {
+            element.attr("title", "Show Less");
+            element.html("remove");
+            target.slideDown(100);
+        } else {
+            element.attr("title", "Show More");
+            element.html("add");
+            target.slideUp(100);
+        }
+    }
+</script>
+
+
+
+
+
+<!-- FILE: FOOTER 1 -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33e6c1e7372f4f0690808acabe4c9e54","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

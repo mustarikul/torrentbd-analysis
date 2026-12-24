@@ -1,0 +1,745 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-26T02:05:44+00:00",
+  "title": "TorrentBD metadata sample dataset",
+  "description": "Normalized metadata for a stratified sample of torrents from https://www.torrentbd.net/. Records combine HTML-scraped listing rows (ajsearch.php) with server-rendered detail pages, AJAX description fragments (ajloaddescr.php), and optional authenticated viewer statistics.",
+  "conventions": [
+    "Sample, not exhaustive: records are a stratified sample of the live site (hundreds of thousands of torrents exist).",
+    "uploaded_at is ISO-8601 with the site's local UTC offset (default +06:00, configurable with TBD_SITE_TZ_OFFSET_HOURS); the original clock string is kept in uploaded_at_raw. Listing relative times are never used.",
+    "size_text is the human-readable string shown on the detail page (e.g. '4.59 GiB'); size_bytes is the exact integer parsed from the page's `var size = <bytes>;` JavaScript, falling back to converting size_text.",
+    "tags is NOT a native TorrentBD upload field. It is a derived list of normalized slugs from category/subcategory, movie/series/anime genres and original languages, audio languages, a Freeleech flag, and quality/source/codec tokens found in the title.",
+    "download_page_or_link_pattern is only the documented URL pattern from the detail page's download button; the scraper never requests .torrent payloads or media.",
+    "category is normalized to canonical top-level labels (the site mixes 'E-books: All' and 'E-Books: Comics'); category_raw keeps the site's exact label. Known labels: Movies, TV, Games, Music, Anime, E-books, Tutorials, Apps, Sports, Other, Documentaries, Cartoons.",
+    "Authenticated fields (username, ratio, uploaded_bytes, downloaded_bytes, bonus_points) describe the single logged-in viewer session and live once in the top-level `viewer` object rather than on every record. They are null/absent when scraping without a session.",
+    "description_or_notes combines the media plot (when the detail page has an index metadata block) and the sanitized description HTML loaded from ajloaddescr.php; it is truncated to the configured character limit (1500 by default) and the full sanitized length is stored in description_clean_length.",
+    "screenshot_urls lists uploader-provided description images and excludes images hosted on static.torrentbd.net: those are the site's own description template/separator artwork (a handful of URLs reused across many uploads) and are kept separately in description_template_images. Images are referenced by URL only and are never downloaded by the scraper.",
+    "seeders/leechers/snatched come from the detail page. source_listing keeps the values seen on the listing page at listing-fetch time; small drift between listing and detail counts is expected for fast-moving torrents."
+  ],
+  "structure": {
+    "type": "object",
+    "required": [
+      "meta",
+      "viewer",
+      "records"
+    ],
+    "properties": {
+      "meta": {
+        "type": "object",
+        "description": "Dataset-level metadata; see meta_fields."
+      },
+      "viewer": {
+        "type": "object|null",
+        "description": "Authenticated viewer stats (optional); see viewer_fields."
+      },
+      "records": {
+        "type": "array<object>",
+        "description": "Torrent records; see record_fields."
+      }
+    }
+  },
+  "meta_fields": [
+    {
+      "name": "site",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Site base URL.",
+      "source": "constant",
+      "example": "https://www.torrentbd.net/"
+    },
+    {
+      "name": "dataset_version",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Dataset format version.",
+      "source": "constant",
+      "example": "1.0"
+    },
+    {
+      "name": "generated_at",
+      "json_type": "string",
+      "nullable": false,
+      "description": "UTC timestamp when the dataset was assembled.",
+      "source": "derived",
+      "example": "2026-12-26T02:05:44+00:00"
+    },
+    {
+      "name": "scraper_version",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Version of the scraper package.",
+      "source": "constant",
+      "example": "1.0.0"
+    },
+    {
+      "name": "sample_only",
+      "json_type": "boolean",
+      "nullable": false,
+      "description": "Always true: this is a small stratified sample, not a full-site crawl.",
+      "source": "constant",
+      "example": true
+    },
+    {
+      "name": "record_count",
+      "json_type": "integer",
+      "nullable": false,
+      "description": "Number of records in this dataset.",
+      "source": "derived",
+      "example": 57
+    },
+    {
+      "name": "categories",
+      "json_type": "object",
+      "nullable": false,
+      "description": "Count of records per top-level category.",
+      "source": "derived",
+      "example": {
+        "Anime": 5,
+        "Apps": 3,
+        "Cartoons": 3,
+        "Documentaries": 3,
+        "E-books": 5,
+        "Games": 5
+      }
+    },
+    {
+      "name": "query_plan",
+      "json_type": "array<object>",
+      "nullable": false,
+      "description": "Per-query results: filters submitted to ajsearch.php, total_results and page_count_hint reported by the site for that query, and sampled row count.",
+      "source": "ajsearch.php HTML fragment",
+      "example": [
+        {
+          "name": "latest_page_2",
+          "page": 2,
+          "search_type": "torrents",
+          "search_key": "",
+          "sort_by": "time",
+          "special_filters": "all_torrent"
+        },
+        {
+          "name": "movies",
+          "page": 1,
+          "search_type": "torrents",
+          "search_key": "",
+          "sort_by": "time",
+          "special_filters": "all_torrent"
+        },
+        {
+          "name": "tv",
+          "page": 1,
+          "search_type": "torrents",
+          "search_key": "",
+          "sort_by": "time",
+          "special_filters": "all_torrent"
+        },
+        "…(+12)"
+      ]
+    },
+    {
+      "name": "site_totals_observed",
+      "json_type": "object",
+      "nullable": false,
+      "description": "Mapping of query name -> {total_results, page_count_hint} observed live.",
+      "source": "ajsearch.php HTML fragment",
+      "example": {
+        "latest_page_2": {
+          "total_results": 618920,
+          "page_count_hint": 41262
+        },
+        "movies": {
+          "total_results": 253786,
+          "page_count_hint": 16920
+        },
+        "tv": {
+          "total_results": 148059,
+          "page_count_hint": 9871
+        },
+        "games": {
+          "total_results": 47745,
+          "page_count_hint": 3183
+        },
+        "music": {
+          "total_results": 19034,
+          "page_count_hint": 1269
+        },
+        "anime": {
+          "total_results": 59528,
+          "page_count_hint": 3969
+        }
+      }
+    },
+    {
+      "name": "notes",
+      "json_type": "array<string>",
+      "nullable": false,
+      "description": "Methodology and caveat notes (tags, timezone, auth, download policy).",
+      "source": "constant",
+      "example": [
+        "Stratified sample only: each query in q…",
+        "Tags are derived slugs (category, subca…",
+        "uploaded_at uses the site's local clock…",
+        "…(+3)"
+      ]
+    }
+  ],
+  "viewer_fields": [
+    {
+      "name": "username",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Logged-in viewer's username.",
+      "source": "sidebar card / account-details page",
+      "example": "sample_user"
+    },
+    {
+      "name": "rank",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Viewer class/rank label (e.g. 'Power User').",
+      "source": "sidebar card / account-details page",
+      "example": "Power User"
+    },
+    {
+      "name": "user_id",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Numeric user ID parsed from account-details.php?id=.",
+      "source": "home top-bar account link",
+      "example": 1000001
+    },
+    {
+      "name": "ratio",
+      "json_type": "number",
+      "nullable": true,
+      "description": "Upload/download ratio, exact value from the account-details title attribute.",
+      "source": "account-details.php Title='Ratio: ...'",
+      "example": 2.0
+    },
+    {
+      "name": "uploaded_bytes",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Total uploaded bytes.",
+      "source": "account-details.php Title='Total Upload: ...' / sidebar",
+      "example": 1073741824
+    },
+    {
+      "name": "downloaded_bytes",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Total downloaded bytes.",
+      "source": "account-details.php Title='Total Download: ...' / sidebar",
+      "example": 536870912
+    },
+    {
+      "name": "bonus_points",
+      "json_type": "number",
+      "nullable": true,
+      "description": "Seedbonus balance (site currency).",
+      "source": "account-details.php Title='Seedbonus: ...' / sidebar",
+      "example": 123.45
+    },
+    {
+      "name": "uploaded_text",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Uploaded total as displayed (e.g. '1.0000 GiB').",
+      "source": "account-details.php",
+      "example": "1.0000 GiB"
+    },
+    {
+      "name": "downloaded_text",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Downloaded total as displayed (e.g. '0.5000 GiB').",
+      "source": "account-details.php",
+      "example": "0.5000 GiB"
+    },
+    {
+      "name": "bonus_points_text",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Seedbonus as compactly displayed (e.g. '123.45').",
+      "source": "account-details.php",
+      "example": "123.45"
+    }
+  ],
+  "record_fields": [
+    {
+      "name": "id",
+      "json_type": "integer",
+      "nullable": false,
+      "description": "Torrent ID (primary key); also the torrents-details.php?id= and download.php?id= parameter.",
+      "source": "listing/detail links",
+      "example": 1343784
+    },
+    {
+      "name": "title",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Torrent release name.",
+      "source": "detail .content-title h6",
+      "example": "Beast Games S03E04 1080p AMZN WEBRip DUAL AAC2 0 x264-HDHub4u"
+    },
+    {
+      "name": "category",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Canonical top-level category (Movies, TV, Games, Music, Anime, E-books, Tutorials, Apps, Sports, Other, Documentaries, Cartoons); case variants from the site are normalized (e.g. both 'E-books' and 'E-Books' map to 'E-books').",
+      "source": "detail table Category row (left of ' / ')",
+      "example": "TV"
+    },
+    {
+      "name": "category_raw",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Exact top-level category label as shown by the site (e.g. 'E-Books' for Comics uploads, 'E-books' for All), or the full Category text when no ' / ' separator exists.",
+      "source": "detail table Category row",
+      "example": "TV / Episodes - 720p | 1080p"
+    },
+    {
+      "name": "subcategory",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Second-level category as shown on the site (e.g. 'WEBRip', 'PC', 'Episodes - 720p | 1080p', 'Blu-Ray Lossless 4K', 'All'). The same spelling/casing as the site; null when the category row has no ' / ' separator.",
+      "source": "detail table Category row (right of ' / ')",
+      "example": "Episodes - 720p | 1080p"
+    },
+    {
+      "name": "tags",
+      "json_type": "array<string>",
+      "nullable": false,
+      "description": "Derived lowercase slugs (see conventions: not a native site field). Deduplicated, order preserved.",
+      "source": "derived from category, subcategory, genres, languages, freeleech and title tokens",
+      "example": [
+        "tv",
+        "episodes-720p-1080p",
+        "game-show",
+        "…(+6)"
+      ]
+    },
+    {
+      "name": "size_text",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Human-readable torrent size as displayed (e.g. '4.59 GiB').",
+      "source": "detail table Size row",
+      "example": "1.18 GiB"
+    },
+    {
+      "name": "size_bytes",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Exact size in bytes.",
+      "source": "detail page JavaScript `var size = N;` (fallback: parse size_text)",
+      "example": 1266051540
+    },
+    {
+      "name": "seeders",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Current seeders count at detail fetch time.",
+      "source": "detail inline-item[data-tooltip='Seeders']",
+      "example": 4
+    },
+    {
+      "name": "leechers",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Current leechers count at detail fetch time.",
+      "source": "detail inline-item[data-tooltip='Leechers']",
+      "example": 0
+    },
+    {
+      "name": "snatched",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Times completed / snatched count.",
+      "source": "detail inline-item[data-tooltip='Times Completed']",
+      "example": 7
+    },
+    {
+      "name": "uploaded_at",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Upload timestamp in ISO-8601 with site-local offset (e.g. '2026-12-23T22:43:00+06:00'). Null if the date row cannot be parsed.",
+      "source": "detail table Uploaded row (before ', by')",
+      "example": "2026-12-23T17:49:00+06:00"
+    },
+    {
+      "name": "uploaded_at_raw",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Original site clock string (e.g. '2026-12-23 10:43 PM').",
+      "source": "detail table Uploaded row",
+      "example": "2026-12-23 05:49 PM"
+    },
+    {
+      "name": "details_url",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Canonical detail page URL.",
+      "source": "constructed from id",
+      "example": "https://www.torrentbd.net/torrents-details.php?id=1343784"
+    },
+    {
+      "name": "download_page_or_link_pattern",
+      "json_type": "string",
+      "nullable": false,
+      "description": "Documented download URL pattern (download.php?id=<id>). The scraper records the pattern only and never requests the payload.",
+      "source": "detail #dl-btn href / listing download icon",
+      "example": "https://www.torrentbd.net/download.php?id=1343784"
+    },
+    {
+      "name": "description_or_notes",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Plot (if present) plus cleaned description text (MediaInfo raw duplicate and 'View raw' control removed), truncated to the configured limit.",
+      "source": "ajloaddescr.php HTML + index metadata Plot",
+      "example": "Plot: A reality-competition show, in which over 1,000 contestants play for a single $5 …"
+    },
+    {
+      "name": "screenshot_urls",
+      "json_type": "array<string>",
+      "nullable": false,
+      "description": "Absolute uploader-provided image URLs found in the description HTML (smilies and static.torrentbd.net template artwork excluded), deduplicated in document order; empty list when there are none.",
+      "source": "ajloaddescr.php <img src>",
+      "example": [
+        "https://676780085.xyz/i/e705ae9761a1419…",
+        "https://676780085.xyz/i/de8402ed347a48d…",
+        "https://676780085.xyz/i/ab694a67569c471…"
+      ]
+    },
+    {
+      "name": "description_template_images",
+      "json_type": "array<string>",
+      "nullable": false,
+      "description": "Description artwork hosted on static.torrentbd.net. These repeat across unrelated uploads (separator/header images from uploader templates), so they are not treated as screenshots.",
+      "source": "ajloaddescr.php <img src> on static.torrentbd.net",
+      "example": [
+        "https://static.torrentbd.net/7237d132c2…",
+        "https://static.torrentbd.net/820b835e0c…",
+        "https://static.torrentbd.net/5028052310…"
+      ]
+    },
+    {
+      "name": "freeleech",
+      "json_type": "boolean",
+      "nullable": false,
+      "description": "True when the detail page shows the Freeleech disclaimer/icon.",
+      "source": "detail #fl-disclaimer or free.gif icon",
+      "example": false
+    },
+    {
+      "name": "uploader",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Uploader username, or literal 'Anonymous'.",
+      "source": "detail table Uploaded row",
+      "example": "Anonymous"
+    },
+    {
+      "name": "uploader_id",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Uploader numeric user ID when the uploader link is shown; null for Anonymous.",
+      "source": "detail table Uploaded row account-details.php link",
+      "example": 268895
+    },
+    {
+      "name": "uploader_anonymous",
+      "json_type": "boolean",
+      "nullable": false,
+      "description": "True when the upload row says Anonymous (also true when uploader_id is null because the row is anonymous).",
+      "source": "detail table Uploaded row",
+      "example": true
+    },
+    {
+      "name": "uploader_reputation",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Uploader reputation counter; null when not present.",
+      "source": "detail #repu-counter",
+      "example": 609
+    },
+    {
+      "name": "seedbox_uploader",
+      "json_type": "boolean",
+      "nullable": false,
+      "description": "True when the upload row carries the SeedBox torrent icon.",
+      "source": "detail table Uploaded row seedbox image",
+      "example": true
+    },
+    {
+      "name": "audio_languages",
+      "json_type": "array<string>",
+      "nullable": true,
+      "description": "Audio/language badges (language names) shown in the Language/Audio row. Null when the row has none.",
+      "source": "detail table Language or Audio row img[data-tippy-content]",
+      "example": [
+        "Hindi",
+        "English"
+      ]
+    },
+    {
+      "name": "subtitle_languages",
+      "json_type": "array<string>",
+      "nullable": true,
+      "description": "Subtitle language badges shown on the page (the site itself may show only a few). Null when none.",
+      "source": "detail table Subtitle row img[data-tippy-content]",
+      "example": [
+        "English"
+      ]
+    },
+    {
+      "name": "subtitle_languages_truncated",
+      "json_type": "boolean",
+      "nullable": false,
+      "description": "True when the Subtitle cell shows the more_horiz indicator, i.e. subtitle_languages is an incomplete list.",
+      "source": "detail table Subtitle row",
+      "example": false
+    },
+    {
+      "name": "views",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "View count shown in the Stats row.",
+      "source": "detail table Stats row visibility icon",
+      "example": 29
+    },
+    {
+      "name": "seedbonus_gifted",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Seedbonus gifted count shown in the Stats row; null when absent.",
+      "source": "detail table Stats row gift counter",
+      "example": 0
+    },
+    {
+      "name": "last_active_text",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Raw 'Last Active' text if the row is rendered (often missing/'-').",
+      "source": "detail table Last Active row",
+      "example": "2m ago"
+    },
+    {
+      "name": "approved_at_raw",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Raw 'Approved' text if the row is rendered.",
+      "source": "detail table Approved row",
+      "example": "2026-12-23 04:48 PM"
+    },
+    {
+      "name": "approved_at",
+      "json_type": "string",
+      "nullable": true,
+      "description": "Parsed ISO-8601 approval time if present and parseable.",
+      "source": "detail table Approved row",
+      "example": "2026-12-23T16:48:00+06:00"
+    },
+    {
+      "name": "comments_count",
+      "json_type": "integer",
+      "nullable": true,
+      "description": "Number of comments shown in the comments counter; 0 when shown empty.",
+      "source": "detail #comments-counter",
+      "example": 0
+    },
+    {
+      "name": "thanks_count",
+      "json_type": "integer",
+      "nullable": false,
+      "description": "Number of users listed in the thanks container.",
+      "source": "detail #thanks-container spans",
+      "example": 4
+    },
+    {
+      "name": "file_count",
+      "json_type": "integer",
+      "nullable": false,
+      "description": "Number of files listed in the detail file table.",
+      "source": "detail #files table tbody tr",
+      "example": 1
+    },
+    {
+      "name": "files_sample",
+      "json_type": "array<object>",
+      "nullable": false,
+      "description": "First five file rows: {name, size_text}. Truncated to keep records small.",
+      "source": "detail #files table tbody tr",
+      "example": [
+        {
+          "name": "Beast.Games.S03E04.1080p.WEB-DL.Hindi.2.0-English…",
+          "size_text": "1.18 GiB"
+        }
+      ]
+    },
+    {
+      "name": "index_metadata",
+      "json_type": "object",
+      "nullable": true,
+      "description": "Movie/series/anime index block (null for other categories): index_title, year, index_url, genres, languages, ratings[], imdb_id, imdb_rating, poster_url, details{Premiered, Seasons, Show Status, Platform, Network, Director, Writer, Stars, Plot, ...}, plot.",
+      "source": "detail .mimtb-container",
+      "example": {
+        "index_title": "Beast Games (2024)",
+        "year": 2024,
+        "index_url": "https://www.torrentbd.net/movies.php?module=torre…",
+        "genres": [
+          "Game-Show",
+          "Reality-TV"
+        ],
+        "languages": [
+          "English"
+        ],
+        "ratings": [
+          {
+            "source": "IMDb Rating",
+            "value": "5.1 (9.8K votes)",
+            "url": "https://www.imdb.com/title/tt31812476"
+          },
+          {
+            "source": "TVmaze Rating",
+            "value": "6.1",
+            "url": "https://www.tvmaze.com/shows/75430/beast-games"
+          },
+          {
+            "source": "TMDb User Score",
+            "value": "70",
+            "url": "https://www.themoviedb.org/tv/249522"
+          },
+          "…(+1)"
+        ]
+      }
+    },
+    {
+      "name": "description_clean_length",
+      "json_type": "integer",
+      "nullable": false,
+      "description": "Length of the full cleaned description (before truncation).",
+      "source": "derived",
+      "example": 484
+    },
+    {
+      "name": "description_truncated",
+      "json_type": "boolean",
+      "nullable": false,
+      "description": "True when description_or_notes was truncated to the character limit.",
+      "source": "derived",
+      "example": false
+    },
+    {
+      "name": "source_queries",
+      "json_type": "array<string>",
+      "nullable": false,
+      "description": "Names of the sampling queries whose listing rows included this torrent.",
+      "source": "scrape plan",
+      "example": [
+        "latest_page_2",
+        "tv"
+      ]
+    },
+    {
+      "name": "source_listing",
+      "json_type": "object",
+      "nullable": true,
+      "description": "Listing snapshot: {title, listing_category, flags, size_text, uploader, uploader_anonymous, uploaded_at_raw, seeders, leechers, snatched, download_link}. Useful for validating listing UI fields against the detail record.",
+      "source": "ajsearch.php listing row (first query that returned the torrent)",
+      "example": {
+        "title": "Beast Games S03E04 1080p AMZN WEBRip DUAL AAC2 0 …",
+        "listing_category": "TV: Episodes - 720p | 1080p",
+        "flags": [],
+        "size_text": "1.18 GiB",
+        "uploader": "Anonymous",
+        "uploader_anonymous": true
+      }
+    }
+  ],
+  "field_order": [
+    "id",
+    "title",
+    "category",
+    "category_raw",
+    "subcategory",
+    "tags",
+    "size_text",
+    "size_bytes",
+    "seeders",
+    "leechers",
+    "snatched",
+    "uploaded_at",
+    "uploaded_at_raw",
+    "details_url",
+    "download_page_or_link_pattern",
+    "description_or_notes",
+    "screenshot_urls",
+    "description_template_images",
+    "freeleech",
+    "uploader",
+    "uploader_id",
+    "uploader_anonymous",
+    "uploader_reputation",
+    "seedbox_uploader",
+    "audio_languages",
+    "subtitle_languages",
+    "subtitle_languages_truncated",
+    "views",
+    "seedbonus_gifted",
+    "last_active_text",
+    "approved_at_raw",
+    "approved_at",
+    "comments_count",
+    "thanks_count",
+    "file_count",
+    "files_sample",
+    "index_metadata",
+    "description_clean_length",
+    "description_truncated",
+    "source_queries",
+    "source_listing"
+  ],
+  "csv_columns": [
+    "id",
+    "title",
+    "category",
+    "category_raw",
+    "subcategory",
+    "tags",
+    "size_text",
+    "size_bytes",
+    "seeders",
+    "leechers",
+    "snatched",
+    "uploaded_at",
+    "uploaded_at_raw",
+    "details_url",
+    "download_page_or_link_pattern",
+    "description_or_notes",
+    "screenshot_urls",
+    "description_template_images",
+    "freeleech",
+    "uploader",
+    "uploader_id",
+    "uploader_anonymous",
+    "uploader_reputation",
+    "seedbox_uploader",
+    "audio_languages",
+    "subtitle_languages",
+    "subtitle_languages_truncated",
+    "views",
+    "seedbonus_gifted",
+    "comments_count",
+    "thanks_count",
+    "file_count",
+    "files_sample",
+    "index_metadata",
+    "description_clean_length",
+    "description_truncated",
+    "viewer_username",
+    "viewer_ratio",
+    "viewer_uploaded_bytes",
+    "viewer_downloaded_bytes",
+    "viewer_bonus_points"
+  ]
+}

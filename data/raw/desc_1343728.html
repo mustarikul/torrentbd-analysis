@@ -1,0 +1,286 @@
+<center><span class="fs-3"><font face="Courier New"><font color='#ffffff'>Description Scripted by</font> <font color='#ff740a'><b>Isaac_NewtonSir</b></font></span><br />
+<font color='#ffffff'><span class="fs-2">Install the script from <a href='https://www.torrentbd.net/forums.php?action=viewtopic&amp;topicid=65582' target='_blank'>here!</a></font></font></span></center><br />
+<br />
+<center><img border=0 src="https://i.ibb.co.com/5WkvXqt9/image.png" class='img-responsive' alt=""></center><br />
+<br />
+<span class="fs-3"><font face="consolas"><center><a href='https://www.udemy.com/course/build-free-unlimited-ai-video-with-python-skia-tts-locally/' target='_blank'>Click here for Course Link</a></center><br />
+<br />
+<hr /><center><img border=0 src="https://static.torrentbd.net/2237a96b312dee1ba73f9738bbd5e2b4.png" class='img-responsive' alt=""></center><hr /><br />
+This course contains the use of artificial intelligence.<br />
+<b>AI Use Disclosure:</b> Artificial intelligence tools are used in the development and production of this course. These tools assist with generating and organizing scripts, curriculum structures, technical explanations, narration text, and code. Local large language models, such as Qwen, can be used for content planning and code generation. Kokoro Text-to-Speech (TTS) is used to generate spoken narration from text, while Python and Skia are used to create and render the animated visuals. FFmpeg is used for video encoding, audio integration, and final assembly. The instructor determines the instructional objectives, configures and integrates the production tools, and is responsible for reviewing the course material for accuracy, relevance, and quality.<br />
+<b>Build Unlimited AI Video: Python, Skia &amp; Kokoro TTS</b><br />
+Learn how to build a reusable, Python-based video production workflow that combines local language models, Kokoro Text-to-Speech, Skia graphics rendering, and FFmpeg to create narrated, animated educational videos. Instead of depending entirely on commercial AI video generators, you will explore how to combine open-source tools and programmable graphics to automate many stages of educational video production.<br />
+This course covers both the engineering behind a complete video generation pipeline and the prompt-engineering techniques used to adapt that pipeline to different subjects. You will learn how content planning, narration generation, procedural animation, synchronized subtitles, video encoding, and project management fit together in a single production workflow.<br />
+The examples focus on creating technical and educational videos with Python, with an emphasis on automation, reusable code, graphics performance, AI-assisted development, and practical troubleshooting.<br />
+<b>The Problem This Course Solves</b><br />
+Creating a high-quality educational video often requires several separate applications and production stages. You may write the script in one tool, generate narration in another, create the visual elements in an animation program, synchronize the audio and visuals, and finally assemble the result using a video editor.<br />
+Managing all these steps manually can become repetitive and time-consuming, especially when you want to produce a series of lessons covering a large subject.<br />
+This course explores an alternative: a programmable production engine that coordinates the major stages of video creation through Python.<br />
+You will learn how a language model can help organize a large topic into chapters, how Kokoro TTS converts narration text into audio, how Skia renders procedural graphics, and how FFmpeg combines the resulting assets into finished videos.<br />
+Rather than treating video generation as a black box, you will examine the components that make the workflow possible. You will explore how to customize the code, adapt the visual presentation, manage large projects, and troubleshoot common problems.<br />
+The workflow can be configured for Google Colab and compatible GPU hardware, including a T4 GPU when one is available. Resource availability, model requirements, rendering speed, and free-tier limits depend on the runtime and workload.<br />
+<b>What You Will Build</b><br />
+Throughout the course, you will explore a modular Python video production system that connects the following components:<br />
+<li><b>Content planning:</b> Use a suitable language model to help organize a topic into chapters and prepare narration.<br />
+<li><b>Text-to-speech:</b> Generate spoken audio from text using Kokoro TTS.<br />
+<li><b>Graphics and animation:</b> Create procedural 2D visuals, titles, diagrams, and animated effects using Python and Skia.<br />
+<li><b>Synchronization:</b> Coordinate narration, word-level highlights, subtitles, and animated scenes.<br />
+<li><b>Video encoding:</b> Use FFmpeg to assemble audio and video and generate playable output files.<br />
+<li><b>Project management:</b> Organize chapters, checkpoints, generated assets, and final video packages.<br />
+<li><b>Prompt engineering:</b> Use a structured master prompt to help generate and adapt new video production scripts.<br />
+<br />
+These components can be configured and modified independently. This makes the workflow more adaptable than relying on a single tool for every stage of video creation.<br />
+<b>Part 1: The Execution — Building the Python Video Engine</b><br />
+In the first part of the course, you will explore how the Python engine coordinates content planning, narration, animation, and video encoding. You will examine the purpose of the major components and the engineering principles behind their implementation.<br />
+<b>1. The Brain: Local LLM Orchestration</b><br />
+A large educational project can contain many chapters, explanations, and visual demonstrations. Producing all of this content in one generation step can exceed the output limits of a language model or result in inconsistent structure.<br />
+You will learn how a local large language model, such as Qwen, can assist with curriculum planning and narration generation. The workflow can divide a broad subject into a structured curriculum containing approximately 120 to 200 chapters, depending on the project configuration.<br />
+Each chapter can have its own topic, spoken narration, and intended visual sequence. Organizing the content in this way makes it easier to generate, render, review, and modify individual parts of a larger project.<br />
+You will explore structured prompting, chapter organization, output consistency, and the practical limitations of generating long-form content with language models.<br />
+You will also examine the difference between generating a complete curriculum and generating the individual components needed to implement that curriculum. Separating these stages helps make a large project easier to manage.<br />
+<b>2. The Voice: Kokoro Text-to-Speech</b><br />
+Narration is an important part of an educational video. The spoken explanation must be understandable, and its timing needs to work with the visuals.<br />
+You will learn how Kokoro Text-to-Speech can convert generated or prepared narration text into spoken audio for your video production pipeline.<br />
+The workflow can generate audio locally in a compatible environment, reducing the need to depend on a commercial speech-generation API for every project. Actual performance depends on the installation, hardware, selected configuration, and audio-generation settings.<br />
+One of the key techniques explored in this course is word-level synchronization.<br />
+Rather than displaying an entire paragraph without regard to the narration, the system can use available timing information to highlight words as they are spoken. For example, the current word can appear in amber while the remaining words remain visible in white.<br />
+This approach can help viewers follow technical explanations and makes the presentation more visually engaging.<br />
+You will also explore the relationship between narration length, audio timing, subtitle positioning, and animation duration. These details are important when producing multiple lessons automatically.<br />
+<b>3. The Visual Engine: Python and Skia GPU Rendering</b><br />
+Skia is the graphics engine used to draw the visual elements of the production workflow.<br />
+You will learn how Python and Skia can generate procedural 2D graphics without requiring the entire presentation to be built using HTML, CSS, or a traditional timeline-based animation application.<br />
+The course explores how to render text, shapes, panels, lines, gradients, diagrams, interface elements, and other graphical components. These building blocks can be combined to produce technical presentations, animated explanations, and cyberpunk-style visual interfaces.<br />
+You will also study how to organize graphics code into reusable functions. This makes it possible to create multiple scenes while maintaining consistent typography, colors, spacing, and visual styles.<br />
+<b>Performance Optimization</b><br />
+Rendering many frames requires careful management of graphics resources and repeated calculations.<br />
+You will explore several optimization techniques, including caching reusable paint objects, preparing gradient shaders in advance, reusing background pictures, and avoiding unnecessary allocations inside animation loops.<br />
+You will examine why repeatedly constructing expensive drawing objects can reduce rendering performance and how reusing those resources can improve efficiency.<br />
+Additional topics include easing functions, camera-style transforms, particle effects, radial gradients, deterministic random seeds, and reusable animation components.<br />
+The aim is to help you understand how procedural graphics can be used to generate a large variety of animated scenes while keeping the code manageable.<br />
+<b>4. The Assembly: FFmpeg and Video Encoding</b><br />
+After generating the narration and animated frames, you need to combine them into finished video files.<br />
+You will explore how FFmpeg can encode video, integrate audio, control output formats, and assemble the final deliverables.<br />
+The workflow can be configured to pass rendered frames into an encoding process without first saving every frame as a separate image. This can reduce intermediate-file overhead, depending on the implementation and available memory.<br />
+You will also examine the practical differences between video resolution, frame rate, encoding settings, processing time, and file size.<br />
+Where a compatible hardware encoder is available, the pipeline can be configured to use it. When hardware acceleration is unavailable or unsuitable, a software encoder can provide an alternative.<br />
+You will learn why the presence of a GPU does not automatically guarantee that every encoding operation will run on that GPU. Software installation, runtime support, and encoder availability all matter.<br />
+<b>5. Multi-Part Video Generation and Packaging</b><br />
+Long educational projects can generate large amounts of audio, graphics, and video data.<br />
+To make the output easier to manage, the workflow can split the finished project into separate videos at chapter boundaries.<br />
+You will explore how configurable chapter durations can produce numbered video files that are easier to organize, upload, review, and maintain.<br />
+The example workflow can be configured to create videos with durations between approximately 5 minutes and 19 minutes 30 seconds. These values are configuration targets rather than a guarantee for every chapter or project.<br />
+You will also examine how an animated outro can be added to the end of a video segment. The example production design includes an optional three-second transition or closing animation to indicate that the current part has ended.<br />
+Finally, you will explore how the resulting files can be organized into a ZIP archive for convenient transfer and storage.<br />
+<b>6. Crash-Resume and Checkpoint Management</b><br />
+Long-running generation tasks can be interrupted when a cloud session disconnects, a runtime reaches its time limit, or a processing error occurs.<br />
+Restarting an entire project from the beginning can waste processing time and repeat completed work.<br />
+You will learn the principles of checkpointing and resumable execution. A structured progress file, such as a JSON checkpoint, can record the chapters that have already been processed and identify the work that remains.<br />
+With appropriate checkpoint validation, the workflow can resume from completed stages instead of restarting the whole project.<br />
+You will also examine how to organize output files, record processing errors, and prevent incomplete files from being mistaken for completed videos.<br />
+Google Colab sessions may use temporary storage, so checkpoints and important generated files should be saved somewhere persistent before a runtime disconnects.<br />
+<b>Part 2: The Creation — Advanced Prompt Engineering</b><br />
+The second part of the course explores how to adapt the production engine to different subjects rather than limiting yourself to one fixed video project.<br />
+You will study the role of structured prompting in generating new chapter plans, narration, animation functions, and supporting Python code.<br />
+The objective is to make the workflow reusable while maintaining control over its organization and technical requirements.<br />
+<b>1. The Principal Skia Video Architect Master Prompt</b><br />
+A major component of this section is the Principal Skia Video Architect master prompt.<br />
+This detailed, approximately 10,000-word prompting framework is designed to guide a language model through the process of planning and generating a new Python-based video production script.<br />
+The prompt establishes requirements for curriculum structure, narration, animation functions, code organization, and rendering behavior.<br />
+You will learn how to use these instructions to guide a model through a large generation task. Rather than requesting every chapter and every animation function at once, the process can be divided into stages with clearly defined outputs.<br />
+You will also explore how to adapt the prompt when creating educational content for programming, cybersecurity, artificial intelligence, networking, or other subjects that can benefit from animated explanations.<br />
+The generated script must still be checked and tested in the intended environment. Detailed instructions can improve consistency, but they cannot guarantee correct code or flawless output.<br />
+<b>2. Structure-First Generation</b><br />
+Generating hundreds of chapters of narration and animation code in one response can create practical problems involving output limits, missing sections, and inconsistent names.<br />
+The Structure-First approach addresses these issues by separating curriculum planning from code generation.<br />
+In the first stage, the language model establishes the chapter structure and narration. In subsequent stages, the corresponding animation functions and implementation details are generated according to the established plan.<br />
+You will learn how to maintain chapter identifiers, function names, configuration values, and other shared elements across multiple generation steps.<br />
+You will also explore how to assemble generated sections into a complete project and identify missing or inconsistent components before launching a long rendering task.<br />
+This method makes large projects more manageable and allows individual chapters to be corrected or regenerated when necessary.<br />
+<b>3. The Animation Matrix and Code Line Budgets</b><br />
+A long educational video needs visual variety without making the underlying code unnecessarily complicated.<br />
+You will explore how structured prompting can encourage different layouts, transitions, diagrams, geometric compositions, camera movements, particle effects, and other animation techniques.<br />
+The master prompt uses constraints intended to encourage compact and readable animation functions. For example, a defined line budget can discourage unnecessarily long code blocks and encourage reusable components.<br />
+You will also examine how to vary consecutive scenes while preserving a coherent visual identity.<br />
+A networking explanation might use connected nodes and animated data paths, while a programming lesson might use highlighted code, diagrams, or progressively revealed steps.<br />
+The goal is to combine understandable code, consistent presentation, and enough visual variation to support the educational content.<br />
+<b>4. The Self-Audit Protocol</b><br />
+One of the challenges of AI-assisted programming is that generated code can contain invented function names, invalid arguments, missing imports, or methods that do not exist in the installed library.<br />
+You will learn how to structure a separate auditing stage that checks generated code against documented APIs and an explicitly defined set of permitted functions.<br />
+The workflow can include checks for function names, argument counts, missing components, inconsistent identifiers, and other common implementation mistakes.<br />
+For example, graphics operations must use the correct method signatures and argument types. Even a small API mismatch can cause an animation to fail.<br />
+You will also explore why a separate verification step is valuable when generating many animation functions.<br />
+The self-audit process is a quality-control aid, not a guarantee of correctness. Generated code should still be executed and tested, and errors should be corrected before processing a large video project.<br />
+<b>5. Blank-Frame Safety Nets and Rendering Diagnostics</b><br />
+A broken animation can cause a video to contain empty frames, unintended black scenes, or missing graphics while the narration continues.<br />
+You will explore ways to detect common rendering failures and make them easier to diagnose.<br />
+A configurable safety mechanism can inspect certain frame conditions, record an error, and replace a failed scene with a visible diagnostic screen. For example, a bright red rendering-error screen can make a failed chapter immediately noticeable during review.<br />
+You will also examine the limitations of blank-frame detection. A dark or nearly black image may be intentional, so the detection method must account for the intended scene and should not automatically treat every dark frame as an error.<br />
+By incorporating diagnostics into the workflow, you can make problems easier to locate before the final videos are assembled.<br />
+<b>Part 3: Reliability, Performance, and Practical Deployment</b><br />
+Building an automated video production engine involves more than generating scripts and drawing graphics. The different components have different memory requirements, processing characteristics, and failure conditions.<br />
+In this section, you will explore the practical considerations involved in running language models, generating speech, rendering graphics, and encoding video in the same workflow.<br />
+<b>Managing GPU and System Memory</b><br />
+Local language models and graphics workloads may compete for available resources. Large models can require substantial memory, and long videos can generate significant intermediate data.<br />
+You will examine how model size, rendering resolution, frame rate, and audio-processing settings affect resource usage.<br />
+You will also learn why a system designed for one GPU configuration may need adjustments when run on different hardware.<br />
+<b>GPU and CPU Fallbacks</b><br />
+Not every library operation uses the GPU, and not every cloud session provides the same acceleration capabilities.<br />
+You will explore the role of compatible GPU configurations, CPU fallback paths, and graphics initialization. You will also examine why an error involving an unavailable graphics context or unsupported encoder needs to be handled differently from an ordinary Python exception.<br />
+The aim is to make the pipeline more adaptable to the environment in which it is running.<br />
+<b>Managing Large Video Projects</b><br />
+Large projects involve more than the final video files. They can also include narration text, generated audio, checkpoints, configuration files, and temporary rendering data.<br />
+You will study ways to organize these assets and manage chapter-level processing to reduce unnecessary repetition.<br />
+You will also learn why important outputs must be preserved when using a temporary cloud environment and why storage requirements should be considered before generating a large project.<br />
+<b>Understanding Performance Trade-Offs</b><br />
+Higher frame rates, greater resolution, complex animations, and large language models can increase resource requirements.<br />
+You will explore how to balance visual quality against rendering time and memory consumption. Caching reusable objects and avoiding unnecessary calculations can help, but actual performance depends on the complete workload.<br />
+This section emphasizes practical optimization rather than guaranteeing a particular rendering speed on every machine.<br />
+<b>Why This Course Is Different</b><br />
+This course focuses on understanding and building a complete video production workflow rather than relying entirely on a single black-box generator.<br />
+You will explore how language models assist with content planning, how Kokoro TTS generates narration, how Python and Skia produce animated visuals, and how FFmpeg assembles the results.<br />
+You will also learn the engineering principles behind reusable code, graphics optimization, synchronization, checkpointing, error handling, and structured prompt generation.<br />
+The workflow can be adapted for different educational subjects, and its components can be modified independently as your requirements change.<br />
+Instead of learning only how to operate a video-generation tool, you will explore the programming concepts that make an automated video production system possible.<br />
+The emphasis is on practical implementation, understanding the underlying components, and developing a workflow you can inspect, customize, and improve.<br />
+<b>Who This Course Is For</b><br />
+<b>Content Creators and YouTubers</b><br />
+Learn how to explore automated production of narrated, animated educational videos using Python and procedural graphics. This workflow can be useful for creators who want more control over the presentation and production process.<br />
+<b>Python Developers</b><br />
+Explore an applied programming project involving language models, text-to-speech, graphics rendering, audio integration, video encoding, and file processing.<br />
+<b>Educators and Trainers</b><br />
+Discover how structured lesson plans and written explanations can be incorporated into an automated workflow for creating narrated presentations and animated technical explanations.<br />
+<b>AI Enthusiasts</b><br />
+Explore practical AI-assisted development techniques, local language-model orchestration, prompt engineering, and procedural graphics generation.<br />
+<b>Technical Instructors</b><br />
+Learn methods that can be adapted to software tutorials, programming lessons, cybersecurity explanations, networking concepts, and other subjects that benefit from structured visual presentations.<br />
+You do not need to be a professional animator or video editor to explore these concepts. However, a willingness to work with Python code, understand configuration settings, and troubleshoot technical problems will be helpful.<br />
+<b>Requirements</b><br />
+<li>Basic Python programming knowledge, including variables, loops, functions, and scripts.<br />
+<li>A Google account for accessing Google Colab, if you choose to use that environment.<br />
+<li>A compatible runtime with sufficient resources for the models and processing operations you intend to run.<br />
+<li>A willingness to test code, review outputs, and troubleshoot configuration or rendering errors.<br />
+<br />
+You do not need prior professional animation or video-editing experience. Previous machine-learning experience is helpful but not essential for understanding the overall workflow.<br />
+The course introduces the major components and explains how they work together. Nevertheless, running the complete pipeline requires an environment compatible with the selected libraries and models.<br />
+<b>What You Will Learn</b><br />
+By completing this course, you will understand how to:<br />
+<li>Build a Python-based educational video production pipeline using Skia, Kokoro TTS, and FFmpeg.<br />
+<li>Use local large language models to assist with curriculum planning and narration generation.<br />
+<li>Organize large video projects into chapters and structured production stages.<br />
+<li>Configure a workflow to run on suitable Google Colab hardware, including compatible T4 GPU sessions.<br />
+<li>Generate spoken narration from text using Kokoro Text-to-Speech.<br />
+<li>Create procedural 2D graphics and animated scenes using Python and Skia.<br />
+<li>Synchronize narration with subtitles, word-level highlights, and visual overlays.<br />
+<li>Design reusable drawing functions and maintain consistent visual styles.<br />
+<li>Apply caching techniques and resource reuse to improve rendering efficiency.<br />
+<li>Use structured prompts to guide the generation of larger Python video projects.<br />
+<li>Separate content planning from animation-code generation.<br />
+<li>Apply an API-checking and self-audit workflow to identify common code-generation errors.<br />
+<li>Detect certain blank-frame conditions and create visible rendering diagnostics.<br />
+<li>Assemble narration and rendered visuals into video files using FFmpeg.<br />
+<li>Configure multi-part video generation and organize the resulting files.<br />
+<li>Implement checkpointing and resumable processing for long-running jobs.<br />
+<li>Understand GPU memory, system RAM, storage, and runtime constraints.<br />
+<li>Troubleshoot common problems involving generated code, graphics rendering, and video encoding.<br />
+<li>Adapt the production workflow for different educational subjects and visual styles.<br />
+<br />
+<b>Your Outcome</b><br />
+By the end of this course, you will have explored the components and engineering principles involved in creating a reusable, Python-based video production system.<br />
+You will understand how AI-assisted curriculum planning, narration generation, procedural graphics, synchronized subtitles, and video encoding can be connected into a structured workflow.<br />
+You will also learn how prompt engineering can help you adapt the production process to different topics, while code checks, testing, and instructor review remain important for producing reliable educational material.<br />
+The techniques covered in this course can serve as a foundation for experimenting with narrated video tutorials, animated educational presentations, YouTube content, online lessons, and technical training materials.<br />
+The central objective is to move beyond manually coordinating every production stage and learn how to develop a programmable workflow that you can understand, customize, test, and improve.<br />
+If you want to explore the engineering behind automated educational video creation with Python, Skia, Kokoro TTS, local language models, and FFmpeg, this course will provide a structured introduction to the process and its practical considerations.<br />
+<br />
+<hr /><center><img border=0 src="https://static.torrentbd.net/a81852d535a1ca3e77ade8fd4a4da36a.png" class='img-responsive' alt=""></center><hr /><br />
+<li>Basic familiarity with Python programming is recommended, but advanced Python knowledge is not required. Students should have access to a computer and an internet connection for installing the required packages and using Google Colab or a compatible notebook environment. No professional video-editing software, paid video-generation API, or subscription service is required. A basic understanding of concepts such as Python functions, variables, loops, and file paths will make the course easier to follow. Learners interested in animation, AI-assisted content creation, programming, education, or automated video production can begin with the course and develop the required skills throughout the lessons.<br />
+</font></span><br />
+<br />
+<hr /><center><img border=0 src="https://static.torrentbd.net/7237d132c2904444a392478df7d5e786.png" class='img-responsive' alt=""></center><hr /><br />
+<b><span class="fs-3"><font face="consolas"><div class="bbcc-mictr"><h6 class='sh6'>GENERAL</h6><br />
+<div class='dvv w-100-ni'>File name</div>1. The Factory Mindset &amp; The Fallback Ladder as Design and NVENC Probe.mp4<br />
+<div class='dvv w-100-ni'>Container</div>MPEG-4<br />
+<div class='dvv w-100-ni'>File size</div>267 MiB<br />
+<div class='dvv w-100-ni'>Duration</div>18 min 39 s<br />
+<div class='dvv w-100-ni'>Overall bit rate</div>2001 kb/s<br />
+<h6 class='sh6'>VIDEO</h6><br />
+<div class='dvv w-100-ni'>Codec</div>AVC<br />
+<div class='dvv w-100-ni'>Resolution</div>1280x720<br />
+<div class='dvv w-100-ni'>Bit rate</div>1864 kb/s<br />
+<div class='dvv w-100-ni'>Aspect ratio</div>16:9<br />
+<div class='dvv w-100-ni'>Frame rate</div>30.000 FPS<br />
+<h6 class='sh6'>AUDIO</h6><br />
+<div class='dvv w-100-ni'>Format</div>AAC LC<br />
+<div class='dvv w-100-ni'>Bit rate</div>128 kb/s<br />
+<div class='dvv w-100-ni'>Channels</div>2 channels<br />
+</div><div class="bbcc-cspoilertrg">View raw</div><div class="bbcc-cspoilerblock miraw"><br />
+General<br />
+Complete name &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 1. The Factory Mindset &amp; The Fallback Ladder as Design and NVENC Probe.mp4<br />
+Format &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : MPEG-4<br />
+Format profile &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : Base Media<br />
+Codec ID &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : isom (isom/iso2/avc1/mp41)<br />
+File size &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 267 MiB<br />
+Duration &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 18 min 39 s<br />
+Overall bit rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 2 001 kb/s<br />
+Recorded date &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 2026-11-29T08:50:47.5465195+01:00<br />
+Writing application &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Lavf62.3.100<br />
+<br />
+Video<br />
+ID &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 1<br />
+Format &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : AVC<br />
+Format/Info &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Advanced Video Codec<br />
+Format profile &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : High@L4<br />
+Format settings &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: CABAC / 4 Ref Frames<br />
+Format settings, CABAC &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : Yes<br />
+Format settings, Reference frames &nbsp; &nbsp; &nbsp; &nbsp;: 4 frames<br />
+Codec ID &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : avc1<br />
+Codec ID/Info &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Advanced Video Coding<br />
+Duration &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 18 min 39 s<br />
+Bit rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 1 864 kb/s<br />
+Nominal bit rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 2 200 kb/s<br />
+Width &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 1 280 pixels<br />
+Height &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 720 pixels<br />
+Display aspect ratio &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 16:9<br />
+Frame rate mode &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Constant<br />
+Frame rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 30.000 FPS<br />
+Color space &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: YUV<br />
+Chroma subsampling &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 4:2:0<br />
+Bit depth &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 8 bits<br />
+Scan type &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Progressive<br />
+Bits/(Pixel*Frame) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 0.067<br />
+Stream size &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 249 MiB (93%)<br />
+Writing library &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: x264 core 163 r3060 5db6aa6<br />
+Encoding settings &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: cabac=1 / ref=2 / deblock=1:0:0 / analyse=0x3:0x113 / me=hex / subme=4 / psy=1 / psy_rd=1.00:0.00 / mixed_ref=0 / me_range=16 / chroma_me=1 / trellis=1 / 8x8dct=1 / cqm=0 / deadzone=21,11 / fast_pskip=1 / chroma_qp_offset=0 / threads=22 / lookahead_threads=5 / sliced_threads=0 / nr=0 / decimate=1 / interlaced=0 / bluray_compat=0 / constrained_intra=0 / bframes=3 / b_pyramid=2 / b_adapt=1 / b_bias=0 / direct=1 / weightb=1 / open_gop=0 / weightp=1 / keyint=60 / keyint_min=31 / scenecut=0 / intra_refresh=0 / rc_lookahead=20 / rc=cbr / mbtree=1 / bitrate=2200 / ratetol=1.0 / qcomp=0.60 / qpmin=0 / qpmax=69 / qpstep=4 / vbv_maxrate=2200 / vbv_bufsize=4400 / nal_hrd=none / filler=0 / ip_ratio=1.40 / aq=1:1.00<br />
+Color range &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Limited<br />
+Matrix coefficients &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: BT.709<br />
+Codec configuration box &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: avcC<br />
+<br />
+Audio<br />
+ID &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 2<br />
+Format &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : AAC LC<br />
+Format/Info &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Advanced Audio Codec Low Complexity<br />
+Codec ID &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : mp4a-40-2<br />
+Duration &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 18 min 39 s<br />
+Bit rate mode &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Constant<br />
+Bit rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 128 kb/s<br />
+Channel(s) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 2 channels<br />
+Channel layout &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : L R<br />
+Sampling rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 44.1 kHz<br />
+Frame rate &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 43.066 FPS (1024 SPF)<br />
+Compression mode &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : Lossy<br />
+Stream size &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 17.1 MiB (6%)<br />
+Default &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: Yes<br />
+Alternate group &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 1<br />
+<br />
+<br />
+</div></b></font></span><br />
+<br />
+<hr /><center><img border=0 src="https://static.torrentbd.net/820b835e0c3e851da28d6970915dffde.png" class='img-responsive' alt=""></center><hr /><br />
+<center><br />
+<a href='https://i.ibb.co/wNb7NFGr/screenshot.png' target='_blank'><img border=0 src="https://i.ibb.co/wNb7NFGr/screenshot.png" class='img-responsive' alt=""></a><br />
+<a href='https://i.ibb.co/ch5Fbs1S/screenshot.png' target='_blank'><img border=0 src="https://i.ibb.co/ch5Fbs1S/screenshot.png" class='img-responsive' alt=""></a><br />
+<a href='https://i.ibb.co/TBH6VVmQ/screenshot.png' target='_blank'><img border=0 src="https://i.ibb.co/TBH6VVmQ/screenshot.png" class='img-responsive' alt=""></a><br />
+<a href='https://i.ibb.co/N8nkvYP/screenshot.png' target='_blank'><img border=0 src="https://i.ibb.co/N8nkvYP/screenshot.png" class='img-responsive' alt=""></a><br />
+<a href='https://i.ibb.co/rKTBkZYn/screenshot.png' target='_blank'><img border=0 src="https://i.ibb.co/rKTBkZYn/screenshot.png" class='img-responsive' alt=""></a><br />
+<a href='https://i.ibb.co/F42jS7j7/screenshot.png' target='_blank'><img border=0 src="https://i.ibb.co/F42jS7j7/screenshot.png" class='img-responsive' alt=""></a><br />
+</center>

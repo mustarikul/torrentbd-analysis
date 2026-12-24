@@ -1,0 +1,428 @@
+{
+  "ok": true,
+  "run": {
+    "started_at": "2026-12-26T02:05:43+00:00",
+    "finished_at": "2026-12-26T02:05:44+00:00",
+    "elapsed_seconds": 1.38,
+    "offline_reparse": true,
+    "out_dir": "../data",
+    "raw_dir": "../data/raw",
+    "network_fetches": 0,
+    "cache_hits": 133,
+    "delay_seconds": 1.2,
+    "jitter_seconds": 0.25,
+    "retries": 3,
+    "backoff_seconds": 2.0,
+    "max_records": null
+  },
+  "record_count": 57,
+  "viewer_included": true,
+  "queries": [
+    {
+      "name": "latest_page_2",
+      "page": 2,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [],
+      "tertiary_filters": [],
+      "rows_planned": 4,
+      "total_results": 618920,
+      "page_count_hint": 41262,
+      "rows_returned": 15
+    },
+    {
+      "name": "movies",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "Movies"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 7,
+      "total_results": 253786,
+      "page_count_hint": 16920,
+      "rows_returned": 15
+    },
+    {
+      "name": "tv",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "TV"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 7,
+      "total_results": 148059,
+      "page_count_hint": 9871,
+      "rows_returned": 15
+    },
+    {
+      "name": "games",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "Games"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 5,
+      "total_results": 47745,
+      "page_count_hint": 3183,
+      "rows_returned": 15
+    },
+    {
+      "name": "music",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "Music"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 5,
+      "total_results": 19034,
+      "page_count_hint": 1269,
+      "rows_returned": 15
+    },
+    {
+      "name": "anime",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "Anime"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 5,
+      "total_results": 59528,
+      "page_count_hint": 3969,
+      "rows_returned": 15
+    },
+    {
+      "name": "ebooks",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "E-books"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 5,
+      "total_results": 21058,
+      "page_count_hint": 1404,
+      "rows_returned": 15
+    },
+    {
+      "name": "tutorials",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "Tutorials"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 5,
+      "total_results": 30466,
+      "page_count_hint": 2032,
+      "rows_returned": 15
+    },
+    {
+      "name": "apps_android",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "65"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 3,
+      "total_results": 1340,
+      "page_count_hint": 90,
+      "rows_returned": 15
+    },
+    {
+      "name": "movies_4k_lossless",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "86"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 3,
+      "total_results": 1587,
+      "page_count_hint": 106,
+      "rows_returned": 15
+    },
+    {
+      "name": "freeleech",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [],
+      "tertiary_filters": [
+        "freeleech"
+      ],
+      "rows_planned": 4,
+      "total_results": 100371,
+      "page_count_hint": 6692,
+      "rows_returned": 15
+    },
+    {
+      "name": "sports",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "48"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 3,
+      "total_results": 956,
+      "page_count_hint": 64,
+      "rows_returned": 15
+    },
+    {
+      "name": "other_misc",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "40"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 3,
+      "total_results": 5876,
+      "page_count_hint": 392,
+      "rows_returned": 15
+    },
+    {
+      "name": "documentaries",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "9"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 3,
+      "total_results": 9493,
+      "page_count_hint": 633,
+      "rows_returned": 15
+    },
+    {
+      "name": "cartoons",
+      "page": 1,
+      "search_type": "torrents",
+      "search_key": "",
+      "sort_by": "time",
+      "special_filters": "all_torrent",
+      "torrentcats": [
+        "49"
+      ],
+      "tertiary_filters": [],
+      "rows_planned": 3,
+      "total_results": 1758,
+      "page_count_hint": 118,
+      "rows_returned": 15
+    }
+  ],
+  "errors": {
+    "queries": [],
+    "records": [
+      {
+        "id": 1343799,
+        "error": "ValueError: detail page for 1343799 has no .content-title h6 (login/challenge/error page; title='Error - TorrentBD', message='Torrent has been banned.')"
+      }
+    ],
+    "viewer": null
+  },
+  "validation": {
+    "record_count": 57,
+    "unique_ids": 57,
+    "duplicate_ids": [],
+    "missing_required_fields": [],
+    "completeness": {
+      "title": 57,
+      "category": 57,
+      "subcategory": 57,
+      "tags": 57,
+      "size_text": 57,
+      "size_bytes": 57,
+      "seeders": 57,
+      "leechers": 57,
+      "snatched": 57,
+      "uploaded_at": 57,
+      "uploaded_at_raw": 57,
+      "description_or_notes": 57,
+      "screenshot_urls": 56,
+      "uploader": 57,
+      "uploader_id": 38,
+      "audio_languages": 57,
+      "subtitle_languages": 29,
+      "index_metadata": 38,
+      "comments_count": 57
+    },
+    "completeness_pct": {
+      "title": 100.0,
+      "category": 100.0,
+      "subcategory": 100.0,
+      "tags": 100.0,
+      "size_text": 100.0,
+      "size_bytes": 100.0,
+      "seeders": 100.0,
+      "leechers": 100.0,
+      "snatched": 100.0,
+      "uploaded_at": 100.0,
+      "uploaded_at_raw": 100.0,
+      "description_or_notes": 100.0,
+      "screenshot_urls": 98.2,
+      "uploader": 100.0,
+      "uploader_id": 66.7,
+      "audio_languages": 100.0,
+      "subtitle_languages": 50.9,
+      "index_metadata": 66.7,
+      "comments_count": 100.0
+    },
+    "coverage": {
+      "with_description": 57,
+      "with_screenshots": 56,
+      "with_index_metadata": 38,
+      "with_named_uploader": 38,
+      "with_anonymous_uploader": 19,
+      "freeleech": 15,
+      "description_truncated": 18
+    },
+    "listing_comparison": {
+      "records_compared": 57,
+      "stable_field_mismatches": {
+        "title": 0,
+        "size_text": 0,
+        "uploaded_at_raw": 0
+      },
+      "counter_drift": {
+        "seeders": 11,
+        "leechers": 7,
+        "snatched": 4
+      },
+      "mismatch_examples": [],
+      "drift_examples": [
+        {
+          "id": 1343784,
+          "field": "leechers",
+          "detail": 0,
+          "listing": 1
+        },
+        {
+          "id": 1343781,
+          "field": "seeders",
+          "detail": 44,
+          "listing": 42
+        },
+        {
+          "id": 1343781,
+          "field": "leechers",
+          "detail": 2,
+          "listing": 0
+        },
+        {
+          "id": 1343781,
+          "field": "snatched",
+          "detail": 60,
+          "listing": 59
+        },
+        {
+          "id": 1343804,
+          "field": "seeders",
+          "detail": 0,
+          "listing": 1
+        },
+        {
+          "id": 1343802,
+          "field": "seeders",
+          "detail": 13,
+          "listing": 11
+        },
+        {
+          "id": 1343802,
+          "field": "leechers",
+          "detail": 11,
+          "listing": 13
+        },
+        {
+          "id": 1343802,
+          "field": "snatched",
+          "detail": 12,
+          "listing": 10
+        }
+      ]
+    },
+    "categories": {
+      "Anime": 5,
+      "Apps": 3,
+      "Cartoons": 3,
+      "Documentaries": 3,
+      "E-books": 5,
+      "Games": 5,
+      "Movies": 10,
+      "Music": 5,
+      "Other": 3,
+      "Sports": 3,
+      "TV": 7,
+      "Tutorials": 5
+    },
+    "subcategories_sample": [
+      "All",
+      "Android",
+      "Blu-Ray Lossless 4K",
+      "CAM | TS | DVDScr | Pre-DVD",
+      "Comics",
+      "Episodes - 720p | 1080p",
+      "Lossless",
+      "Miscellaneous",
+      "PC",
+      "Packs - 4K",
+      "Packs - 720p | 1080p",
+      "Video",
+      "WEB-DL",
+      "WEBRip"
+    ]
+  },
+  "files": {
+    "dataset.json": "../data/dataset.json",
+    "dataset.csv": "../data/dataset.csv",
+    "dataset.schema.json": "../data/dataset.schema.json",
+    "docs/SCHEMA.md": "../docs/SCHEMA.md",
+    "docs/dataset.schema.json": "../docs/dataset.schema.json"
+  }
+}
